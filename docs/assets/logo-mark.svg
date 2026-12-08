@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">RETRACT mark</title>
+  <defs>
+    <linearGradient id="cone" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="89" y2="0">
+      <stop offset="0" stop-color="#f43f5e" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 0)">
+    <path d="M10.8 52.8 Q2 48 10.8 43.2 L80.2 5.8 Q89 1 89.0 11.0 L89.0 85.0 Q89 95 80.2 90.2 Z" fill="url(#cone)"/>
+    <g fill="none" stroke="#7c8797" stroke-width="2.6" stroke-linecap="round">
+      <path d="M15 48 L47 31"/>
+      <path d="M15 48 L47 65"/>
+      <path d="M47 31 L80 15"/>
+      <path d="M47 31 L80 48"/>
+      <path d="M47 65 L80 48"/>
+      <path d="M47 65 L80 81"/>
+    </g>
+    <circle cx="15" cy="48" r="9" fill="#f43f5e"/>
+    <circle cx="47" cy="31" r="7" fill="#6366f1"/>
+    <circle cx="47" cy="65" r="7" fill="#6366f1"/>
+    <circle cx="80" cy="15" r="7" fill="#14b8a6"/>
+    <circle cx="80" cy="48" r="7" fill="#14b8a6"/>
+    <circle cx="80" cy="81" r="7" fill="#14b8a6"/>
+  </g>
+</svg>

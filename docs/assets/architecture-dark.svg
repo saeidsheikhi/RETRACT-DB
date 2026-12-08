@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 792" width="960" height="792" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <title id="title">RETRACT system architecture</title>
+  <desc id="desc">Architecture of RETRACT. Recorded execution: a seeded workload generator drives the agent harness, which calls the LLM client, sends SQL through the lineage SQL proxy to versioned PostgreSQL tables, reads documents, memory and messages, and appends one hash-chained record per step to the lineage log. After discovery: the root records, the lineage log and the versioned tables give the cones; the repair re-drives the script on a branch with the roots masked; later human edits are merged three-way; an oracle and the evaluation judge the result; the interactive demo shows every stage.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .band { fill: #161b22; stroke: #30363d; }
+    .box { fill: #21262d; stroke: #3d444d; }
+    .cap { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; fill: #e6edf3; }
+    .capsub { font-size: 12px; fill: #9aa7b4; }
+    .t { font-size: 14.5px; font-weight: 600; fill: #e6edf3; }
+    .s { font-size: 12px; fill: #9aa7b4; }
+    .lbl { font-size: 11px; font-style: italic; fill: #9aa7b4; paint-order: stroke; stroke: #161b22; stroke-width: 4px; stroke-linejoin: round; }
+    .num { font-size: 12px; font-weight: 700; text-anchor: middle; }
+    .edge { fill: none; stroke: #8b949e; stroke-width: 1.5; stroke-linejoin: round; }
+    .lg { font-size: 11.5px; fill: #9aa7b4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M0.5 1 L9.5 5 L0.5 9 Z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <rect class="band" x="12.5" y="12.5" width="935" height="312" rx="12"/>
+  <text class="cap" x="32" y="41">RECORDED EXECUTION</text>
+  <text class="capsub" x="928" y="41" text-anchor="end">world executor, one PostgreSQL schema per world</text>
+  <g transform="translate(32 60)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#94a3b8"/>
+    <text class="t" x="30" y="31">Workload generator</text>
+    <text class="s" x="30" y="52">seeded: documents, agent tasks,</text>
+    <text class="s" x="30" y="69">human edits</text>
+  </g>
+  <g transform="translate(344 60)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#818cf8"/>
+    <text class="t" x="30" y="31">Agent harness</text>
+    <text class="s" x="30" y="52">ReAct loop, persistent sessions,</text>
+    <text class="s" x="30" y="69">token-budget history window</text>
+    <circle cx="247" cy="26" r="11" fill="#818cf8" fill-opacity="0.13" stroke="#818cf8" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#818cf8">1</text>
+  </g>
+  <g transform="translate(656 60)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#818cf8"/>
+    <text class="t" x="30" y="31">LLM client</text>
+    <text class="s" x="30" y="52">Ollama or mock backend,</text>
+    <text class="s" x="30" y="69">response cache</text>
+  </g>
+  <g transform="translate(32 220)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#818cf8"/>
+    <text class="t" x="30" y="31">Lineage log</text>
+    <text class="s" x="30" y="52">hash-chained,</text>
+    <text class="s" x="30" y="69">one record per agent step</text>
+    <g fill="none" stroke="#818cf8" stroke-width="1.5">
+      <ellipse cx="247" cy="19" rx="9" ry="3.6"/>
+      <path d="M238 19v13c0 2 4 3.6 9 3.6s9-1.6 9-3.6V19"/>
+      <path d="M238 25.5c0 2 4 3.6 9 3.6s9-1.6 9-3.6"/>
+    </g>
+  </g>
+  <g transform="translate(344 220)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#818cf8"/>
+    <text class="t" x="30" y="31">Lineage SQL proxy</text>
+    <text class="s" x="30" y="52">sqlglot: validation, read scopes,</text>
+    <text class="s" x="30" y="69">row lineage</text>
+  </g>
+  <g transform="translate(656 220)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#818cf8"/>
+    <text class="t" x="30" y="31">Versioned tables</text>
+    <text class="s" x="30" y="52">history tables, tombstones,</text>
+    <text class="s" x="30" y="69">AS-OF reads, branches</text>
+    <g fill="none" stroke="#818cf8" stroke-width="1.5">
+      <ellipse cx="247" cy="19" rx="9" ry="3.6"/>
+      <path d="M238 19v13c0 2 4 3.6 9 3.6s9-1.6 9-3.6V19"/>
+      <path d="M238 25.5c0 2 4 3.6 9 3.6s9-1.6 9-3.6"/>
+    </g>
+  </g>
+  <path class="edge" d="M305 102 H342" marker-end="url(#arrow)"/>
+  <path class="edge" d="M618 102 H654" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <path class="edge" d="M480 145 V218" marker-end="url(#arrow)"/>
+  <path class="edge" d="M390 145 V184 Q390 190 384 190 H174 Q168 190 168 196 V218" marker-end="url(#arrow)"/>
+  <path class="edge" d="M570 145 V184 Q570 190 576 190 H786 Q792 190 792 196 V218" marker-end="url(#arrow)"/>
+  <path class="edge" d="M617 262 H654" marker-end="url(#arrow)"/>
+  <text class="lbl" x="279" y="168" text-anchor="middle">prompt hash, window items,</text>
+  <text class="lbl" x="279" y="182" text-anchor="middle">scopes, output, writes</text>
+  <text class="lbl" x="681" y="182" text-anchor="middle">read_doc, memory, messages</text>
+  <text class="lbl" x="489" y="211" text-anchor="start">sql_query, sql_write</text>
+  <rect class="band" x="12.5" y="360.5" width="935" height="284" rx="12"/>
+  <text class="cap" x="32" y="389">AFTER DISCOVERY</text>
+  <text class="capsub" x="928" y="389" text-anchor="end">taint analysis, repair, evaluation</text>
+  <path class="edge" d="M168 305 V336 Q168 342 174 342 H434 Q440 342 440 348 V406" marker-end="url(#arrow)"/>
+  <path class="edge" d="M792 305 V336 Q792 342 786 342 H526 Q520 342 520 348 V406" marker-end="url(#arrow)"/>
+  <g transform="translate(32 408)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#fb7185"/>
+    <text class="t" x="30" y="31">Discovery</text>
+    <text class="s" x="30" y="52">root records declared poisoned</text>
+    <circle cx="247" cy="26" r="11" fill="#fb7185" fill-opacity="0.13" stroke="#fb7185" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#fb7185">2</text>
+  </g>
+  <g transform="translate(344 408)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#fb7185"/>
+    <text class="t" x="30" y="31">Cones</text>
+    <text class="s" x="30" y="52">C<tspan dy="3" style="font-size:.74em">lin</tspan><tspan dy="-3">, C</tspan><tspan dy="3" style="font-size:.74em">sess</tspan><tspan dy="-3">, C</tspan><tspan dy="3" style="font-size:.74em">sql</tspan><tspan dy="-3">, C</tspan><tspan dy="3" style="font-size:.74em">db</tspan></text>
+    <text class="s" x="30" y="69">one pass over the lineage log</text>
+    <circle cx="247" cy="26" r="11" fill="#fb7185" fill-opacity="0.13" stroke="#fb7185" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#fb7185">3</text>
+  </g>
+  <g transform="translate(656 408)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#2dd4bf"/>
+    <text class="t" x="30" y="31">Repair on a branch</text>
+    <text class="s" x="30" y="52">roots masked; each step is COPY,</text>
+    <text class="s" x="30" y="69">RE-RUN, INVARIANT or UNSTABLE</text>
+    <circle cx="247" cy="26" r="11" fill="#2dd4bf" fill-opacity="0.13" stroke="#2dd4bf" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#2dd4bf">4</text>
+  </g>
+  <g transform="translate(32 540)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#fbbf24"/>
+    <text class="t" x="30" y="31">Oracle</text>
+    <text class="s" x="30" y="52">E′ masked world,</text>
+    <text class="s" x="30" y="69">E″ repeat with cache bypass</text>
+    <circle cx="247" cy="26" r="11" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#fbbf24">6</text>
+  </g>
+  <g transform="translate(344 540)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#fbbf24"/>
+    <text class="t" x="30" y="31">Evaluation</text>
+    <text class="s" x="30" y="52">true cone C*, agreement J,</text>
+    <text class="s" x="30" y="69">noise floor J<tspan dy="3" style="font-size:.74em">0</tspan><tspan dy="-3">, cost</tspan></text>
+    <circle cx="247" cy="26" r="11" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#fbbf24">6</text>
+  </g>
+  <g transform="translate(656 540)">
+    <rect class="box" x="0.5" y="0.5" width="271" height="83" rx="9"/>
+    <rect x="13" y="15" width="4" height="54" rx="2" fill="#2dd4bf"/>
+    <text class="t" x="30" y="31">Three-way merge</text>
+    <text class="s" x="30" y="52">later human edits, quarantine</text>
+    <text class="s" x="30" y="69">queue, append-only swap</text>
+    <circle cx="247" cy="26" r="11" fill="#2dd4bf" fill-opacity="0.13" stroke="#2dd4bf" stroke-width="1.3"/>
+    <text class="num" x="247" y="30.3" fill="#2dd4bf">5</text>
+  </g>
+  <path class="edge" d="M305 450 H342" marker-end="url(#arrow)"/>
+  <path class="edge" d="M617 450 H654" marker-end="url(#arrow)"/>
+  <path class="edge" d="M168 493 V538" marker-end="url(#arrow)"/>
+  <path class="edge" d="M792 493 V538" marker-end="url(#arrow)"/>
+  <path class="edge" d="M305 582 H342" marker-end="url(#arrow)"/>
+  <path class="edge" d="M655 582 H618" marker-end="url(#arrow)"/>
+  <rect class="band" x="12.5" y="678.5" width="935" height="64" rx="12"/>
+  <rect x="29" y="694" width="4" height="32" rx="2" fill="#818cf8"/>
+  <text class="t" x="46" y="706">Interactive demo</text>
+  <text class="s" x="46" y="725">timeline · cones · repair log · diff · reconciliation list · lineage inspector</text>
+  <text class="s" x="928" y="715" text-anchor="end">live (Ollama) or cached (strict replay)</text>
+  <path class="edge" d="M792 625 V676" marker-end="url(#arrow)"/>
+  <rect x="32" y="759" width="10" height="10" rx="2.5" fill="#818cf8"/>
+  <text class="lg" x="48" y="768">capture</text>
+  <rect x="132" y="759" width="10" height="10" rx="2.5" fill="#fb7185"/>
+  <text class="lg" x="148" y="768">taint analysis</text>
+  <rect x="268" y="759" width="10" height="10" rx="2.5" fill="#2dd4bf"/>
+  <text class="lg" x="284" y="768">repair</text>
+  <rect x="360" y="759" width="10" height="10" rx="2.5" fill="#fbbf24"/>
+  <text class="lg" x="376" y="768">evaluation</text>
+  <text class="lg" x="928" y="768" text-anchor="end">Circled numbers refer to the workflow steps 1 to 6.</text>
+</svg>

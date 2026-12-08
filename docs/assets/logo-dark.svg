@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 96" width="408" height="96" role="img" aria-labelledby="title desc">
+  <title id="title">RETRACT</title>
+  <desc id="desc">RETRACT logo: a taint cone drawn as a small lineage graph, from a poisoned root through agent steps to the repaired versions, next to the word RETRACT.</desc>
+  <defs>
+    <linearGradient id="cone" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="89" y2="0">
+      <stop offset="0" stop-color="#fb7185" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#fb7185" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 0)">
+    <path d="M10.8 52.8 Q2 48 10.8 43.2 L80.2 5.8 Q89 1 89.0 11.0 L89.0 85.0 Q89 95 80.2 90.2 Z" fill="url(#cone)"/>
+    <g fill="none" stroke="#aab4c0" stroke-width="2.6" stroke-linecap="round">
+      <path d="M15 48 L47 31"/>
+      <path d="M15 48 L47 65"/>
+      <path d="M47 31 L80 15"/>
+      <path d="M47 31 L80 48"/>
+      <path d="M47 65 L80 48"/>
+      <path d="M47 65 L80 81"/>
+    </g>
+    <circle cx="15" cy="48" r="9" fill="#fb7185"/>
+    <circle cx="47" cy="31" r="7" fill="#818cf8"/>
+    <circle cx="47" cy="65" r="7" fill="#818cf8"/>
+    <circle cx="80" cy="15" r="7" fill="#2dd4bf"/>
+    <circle cx="80" cy="48" r="7" fill="#2dd4bf"/>
+    <circle cx="80" cy="81" r="7" fill="#2dd4bf"/>
+  </g>
+  <!-- wordmark: Inter Display Bold (SIL Open Font License 1.1), converted to outlines -->
+  <path fill="#f0f6fc" d="M121.39 68.37H128.61V53.55H136.81C136.89 53.55 136.95 53.55 137 53.55L144.66 68.37H152.62L144.11 52.24C148.95 50.27 151.85 46.19 151.85 40.64C151.85 32.66 146.25 27.63 137.28 27.63H121.39ZM128.61 47.59V33.75H136.87C141.73 33.75 144.74 36.41 144.74 40.64C144.74 44.91 141.73 47.59 136.92 47.59Z M162.22 68.37H190.52V62.11H169.44V50.76H188.93V44.61H169.44V33.89H190.52V27.63H162.22Z M198.37 33.89H211.06V68.37H218.3V33.89H230.93V27.63H198.37Z M240.37 68.37H247.59V53.55H255.79C255.87 53.55 255.93 53.55 255.98 53.55L263.64 68.37H271.6L263.09 52.24C267.93 50.27 270.83 46.19 270.83 40.64C270.83 32.66 265.23 27.63 256.26 27.63H240.37ZM247.59 47.59V33.75H255.85C260.71 33.75 263.72 36.41 263.72 40.64C263.72 44.91 260.71 47.59 255.9 47.59Z M278.16 68.37H285.93L289.26 58.64H305.07L308.32 68.37H316.28L301.79 27.63H292.71ZM291.29 52.7 293.25 46.96C294.49 43.21 295.72 39.3 297.25 34.16C298.78 39.3 299.98 43.21 301.18 46.96L303.1 52.7Z M342.56 69.03C351.75 69.03 358.75 63.34 360.11 54.45H352.78C351.64 59.62 347.81 62.55 342.61 62.55C335.12 62.55 330.64 56.78 330.64 48.03C330.64 39.22 335.15 33.45 342.61 33.45C347.84 33.45 351.66 36.41 352.76 41.6H360.11C358.75 32.69 351.75 26.97 342.56 26.97C331.32 26.97 323.36 35.23 323.36 48.03C323.36 60.74 331.32 69.03 342.56 69.03Z M367.99 33.89H380.68V68.37H387.92V33.89H400.56V27.63H367.99Z"/>
+</svg>

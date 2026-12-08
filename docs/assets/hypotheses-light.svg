@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212" width="960" height="212" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <title id="title">RETRACT: outcome of the five preregistered hypotheses</title>
+  <desc id="desc">Preregistered hypotheses of the Tier-1 evaluation. H1 Soundness: value 1.000, target ≥ 1.0, supported, n = 24. H2 Precision: value 1.000, target ≤ 0.5, refuted, n = 27. H3a Fidelity: value 0.000, target ≤ 0.02, supported, n = 27. H3b Cost: value 0.721, target ≤ 0.6, refuted, n = 27. H4 Overhead: value 0.004, target ≤ 0.15, supported, n = 9.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .id { font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .name { font-size: 14px; font-weight: 600; fill: #0f172a; }
+    .metric { font-size: 11.5px; fill: #526070; }
+    .value { font-size: 38px; font-weight: 700; fill: #0f172a; letter-spacing: -.01em; }
+    .target { font-size: 12px; font-weight: 600; fill: #0f172a; }
+    .small { font-size: 11px; fill: #526070; }
+    .chip { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+  </style>
+  <g transform="translate(0 4)">
+    <rect x="0.5" y="0.5" width="175" height="203" rx="10" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="18" y="0.5" width="140" height="3" rx="1.5" fill="#0d9488"/>
+    <text class="id" x="18" y="32" fill="#0d9488">H1</text>
+    <text class="name" x="44" y="32">Soundness</text>
+    <text class="metric" x="18" y="54">minimum canary recall</text>
+    <text class="value" x="17" y="100">1.000</text>
+    <text class="target" x="18" y="124">target ≥ 1.0</text>
+    <text class="small" x="18" y="143">95% CI –</text>
+    <text class="small" x="18" y="158">n = 24</text>
+    <rect x="18" y="171" width="114" height="22" rx="11" fill="#0d9488" fill-opacity="0.14"/>
+    <path d="m27.5 182.5 3 3 5.5-6.5" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="chip" x="42" y="185.8" fill="#0d9488">SUPPORTED</text>
+  </g>
+  <g transform="translate(196 4)">
+    <rect x="0.5" y="0.5" width="175" height="203" rx="10" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="18" y="0.5" width="140" height="3" rx="1.5" fill="#e11d48"/>
+    <text class="id" x="18" y="32" fill="#e11d48">H2</text>
+    <text class="name" x="44" y="32">Precision</text>
+    <text class="metric" x="18" y="54">median |C<tspan dy="3" style="font-size:.74em">lin</tspan><tspan dy="-3">| / |C</tspan><tspan dy="3" style="font-size:.74em">sess</tspan><tspan dy="-3">|</tspan></text>
+    <text class="value" x="17" y="100">1.000</text>
+    <text class="target" x="18" y="124">target ≤ 0.5</text>
+    <text class="small" x="18" y="143">95% CI [1.000, 1.000]</text>
+    <text class="small" x="18" y="158">n = 27</text>
+    <rect x="18" y="171" width="96" height="22" rx="11" fill="#e11d48" fill-opacity="0.14"/>
+    <path d="m28 178.5 7 7m0-7-7 7" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <text class="chip" x="42" y="185.8" fill="#e11d48">REFUTED</text>
+  </g>
+  <g transform="translate(392 4)">
+    <rect x="0.5" y="0.5" width="175" height="203" rx="10" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="18" y="0.5" width="140" height="3" rx="1.5" fill="#0d9488"/>
+    <text class="id" x="18" y="32" fill="#0d9488">H3a</text>
+    <text class="name" x="54" y="32">Fidelity</text>
+    <text class="metric" x="18" y="54">median J<tspan dy="3" style="font-size:.74em">0</tspan><tspan dy="-3"> − J</tspan><tspan dy="3" style="font-size:.74em">RETRACT</tspan></text>
+    <text class="value" x="17" y="100">0.000</text>
+    <text class="target" x="18" y="124">target ≤ 0.02</text>
+    <text class="small" x="18" y="143">95% CI [0.000, 0.029]</text>
+    <text class="small" x="18" y="158">n = 27</text>
+    <rect x="18" y="171" width="114" height="22" rx="11" fill="#0d9488" fill-opacity="0.14"/>
+    <path d="m27.5 182.5 3 3 5.5-6.5" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="chip" x="42" y="185.8" fill="#0d9488">SUPPORTED</text>
+  </g>
+  <g transform="translate(588 4)">
+    <rect x="0.5" y="0.5" width="175" height="203" rx="10" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="18" y="0.5" width="140" height="3" rx="1.5" fill="#e11d48"/>
+    <text class="id" x="18" y="32" fill="#e11d48">H3b</text>
+    <text class="name" x="54" y="32">Cost</text>
+    <text class="metric" x="18" y="54">median call ratio</text>
+    <text class="value" x="17" y="100">0.721</text>
+    <text class="target" x="18" y="124">target ≤ 0.6</text>
+    <text class="small" x="18" y="143">95% CI [0.622, 0.774]</text>
+    <text class="small" x="18" y="158">n = 27</text>
+    <rect x="18" y="171" width="96" height="22" rx="11" fill="#e11d48" fill-opacity="0.14"/>
+    <path d="m28 178.5 7 7m0-7-7 7" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/>
+    <text class="chip" x="42" y="185.8" fill="#e11d48">REFUTED</text>
+  </g>
+  <g transform="translate(784 4)">
+    <rect x="0.5" y="0.5" width="175" height="203" rx="10" fill="#ffffff" stroke="#c8d1da"/>
+    <rect x="18" y="0.5" width="140" height="3" rx="1.5" fill="#0d9488"/>
+    <text class="id" x="18" y="32" fill="#0d9488">H4</text>
+    <text class="name" x="44" y="32">Overhead</text>
+    <text class="metric" x="18" y="54">median rel. overhead</text>
+    <text class="value" x="17" y="100">0.004</text>
+    <text class="target" x="18" y="124">target ≤ 0.15</text>
+    <text class="small" x="18" y="143">95% CI [0.002, 0.009]</text>
+    <text class="small" x="18" y="158">n = 9</text>
+    <rect x="18" y="171" width="114" height="22" rx="11" fill="#0d9488" fill-opacity="0.14"/>
+    <path d="m27.5 182.5 3 3 5.5-6.5" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="chip" x="42" y="185.8" fill="#0d9488">SUPPORTED</text>
+  </g>
+</svg>

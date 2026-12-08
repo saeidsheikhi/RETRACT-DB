@@ -1,4 +1,66 @@
-# RETRACT: Retroactive Taint-Cone Repair for Databases Written by LLM Agents
+<a id="top"></a>
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo-light.svg" alt="RETRACT" width="400">
+</picture>
+
+<h1>Retroactive Taint-Cone Repair for<br>Databases Written by LLM Agents</h1>
+
+<p>
+RETRACT repairs a PostgreSQL database after LLM agents have acted on a poisoned record.<br>
+It records what was inside every agent prompt, computes the taint cone of the poisoned records,<br>
+and re-executes only the affected agent steps.
+</p>
+
+<p>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0d9488?style=flat-square&amp;labelColor=334155"></a>
+<a href="#installation-in-detail"><img alt="Python 3.10 or later" src="https://img.shields.io/badge/python-3.10%2B-4f46e5?style=flat-square&amp;labelColor=334155&amp;logo=python&amp;logoColor=white"></a>
+<a href="#postgresql"><img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-4f46e5?style=flat-square&amp;labelColor=334155&amp;logo=postgresql&amp;logoColor=white"></a>
+<a href="#live-mode-ollama"><img alt="LLM: local models served by Ollama" src="https://img.shields.io/badge/LLM-local%20via%20Ollama-4f46e5?style=flat-square&amp;labelColor=334155&amp;logo=ollama&amp;logoColor=white"></a>
+<br>
+<a href="preregistration/"><img alt="Evaluation: preregistered" src="https://img.shields.io/badge/evaluation-preregistered-0d9488?style=flat-square&amp;labelColor=334155"></a>
+<a href="#results-summary"><img alt="Hypotheses: 3 supported, 2 refuted" src="https://img.shields.io/badge/hypotheses-3%20supported%20%C2%B7%202%20refuted-b45309?style=flat-square&amp;labelColor=334155"></a>
+<a href="#quick-start-the-cached-demo"><img alt="Demo: offline replay" src="https://img.shields.io/badge/demo-offline%20replay-0d9488?style=flat-square&amp;labelColor=334155"></a>
+<a href="#known-limitations"><img alt="Status: research prototype" src="https://img.shields.io/badge/status-research%20prototype-be123c?style=flat-square&amp;labelColor=334155"></a>
+</p>
+
+<p>
+<a href="#quick-start-the-cached-demo"><b>Quick start</b></a> &nbsp;·&nbsp;
+<a href="#demo-walkthrough"><b>Demo</b></a> &nbsp;·&nbsp;
+<a href="#architecture-and-workflow"><b>Architecture</b></a> &nbsp;·&nbsp;
+<a href="#results-summary"><b>Results</b></a> &nbsp;·&nbsp;
+<a href="#reproducing-the-results"><b>Reproduce</b></a> &nbsp;·&nbsp;
+<a href="docs/"><b>Documentation</b></a> &nbsp;·&nbsp;
+<a href="#citation"><b>Cite</b></a>
+</p>
+
+<a href="docs/images/03_cones.png"><img src="docs/images/03_cones.png" width="94%" alt="The cone view of the demo: session taint, SQL dependency, database-only lineage and the RETRACT cone, next to the oracle's true cone"></a>
+
+<sub>The cone view of the demo: session taint, SQL dependency, database-only lineage and the RETRACT cone, next to the oracle's true cone C*.</sub>
+
+</div>
+
+<br>
+
+> [!NOTE]
+> **Status.** Research software accompanying a demonstration paper by Saeid Sheikhi and Lauri Lovén
+> (Future Computing Group, University of Oulu). It is a prototype evaluated on synthetic workloads with one
+> 7B model; it is not a production tool. See [Known limitations](#known-limitations).
+
+## Contents
+
+| The system | Using it | The evidence | About |
+|---|---|---|---|
+| [Overview](#overview) | [Quick start](#quick-start-the-cached-demo) | [Reproduction](#reproducing-the-results) | [Limitations](#known-limitations) |
+| [Motivation](#motivation) | [Demo walkthrough](#demo-walkthrough) | [Results summary](#results-summary) | [Safety](#safety) |
+| [Key features](#key-features) | [Installation](#installation-in-detail) | [Repository structure](#repository-structure) | [AI-use disclosure](#disclosure-of-ai-use) |
+| [Highlights](#experimental-highlights) | [Live mode: Ollama](#live-mode-ollama) | [Preregistration](preregistration/) | [Citation](#citation) · [License](#license) |
+| [Architecture](#architecture-and-workflow) | [OpenRouter (optional)](#optional-openrouter) | [RESULTS.md](RESULTS.md) | [Authors](#authors) |
+
+## Overview
 
 RETRACT is a research prototype that repairs a PostgreSQL database after LLM agents have acted on a poisoned
 record. It records which tuple versions, documents, messages and memory notes entered each agent step
@@ -8,30 +70,6 @@ by re-executing only the affected agent steps on a temporal branch, with the poi
 This repository holds the complete system, an interactive demonstration that runs offline from a recorded model
 cache, the workload generators, the frozen preregistration, the result files of the evaluation, and the scripts
 that regenerate every reported number.
-
-> **Status.** Research software accompanying a demonstration paper by Saeid Sheikhi and Lauri Lovén
-> (Future Computing Group, University of Oulu). It is a prototype evaluated on synthetic workloads with one
-> 7B model; it is not a production tool. See [Known limitations](#known-limitations).
-
-![The cone view of the demo: session taint, SQL dependency, database-only lineage and the RETRACT cone, next to the oracle's true cone](docs/images/03_cones.png)
-
-## Contents
-
-- [Motivation](#motivation)
-- [Contributions](#contributions)
-- [Architecture and workflow](#architecture-and-workflow)
-- [Quick start: the cached demo](#quick-start-the-cached-demo)
-- [Demo walkthrough](#demo-walkthrough)
-- [Installation in detail](#installation-in-detail)
-- [Live mode: Ollama](#live-mode-ollama)
-- [Optional: OpenRouter](#optional-openrouter)
-- [Reproducing the results](#reproducing-the-results)
-- [Results summary](#results-summary)
-- [Repository structure](#repository-structure)
-- [Known limitations](#known-limitations)
-- [Safety](#safety)
-- [Disclosure of AI use](#disclosure-of-ai-use)
-- [Citation](#citation) · [License](#license) · [Authors](#authors)
 
 ## Motivation
 
@@ -49,54 +87,98 @@ RETRACT records what was inside each prompt, and uses that record to answer two 
 which database versions may depend on the poisoned record, and what would the database contain if the record
 had never been read?
 
-## Contributions
+## Key features
 
-1. **Context lineage.** A SQL proxy and an agent harness log, for every agent step, the items inside the prompt
-   window (system prompt, task, earlier outputs, tool results) together with the database read scopes of each
-   tool result, in a hash-chained lineage log next to a fully versioned PostgreSQL schema.
-2. **Taint cones.** From the log, RETRACT computes the window-aware context-lineage cone `C_lin` and, for
-   comparison, session taint `C_sess`, a SQL-dependency cone `C_sql` in the style of Warp, and a database-only
-   lineage cone `C_db`.
-3. **Counterfactual selective repair.** On a temporal branch with the poisoned roots masked, RETRACT re-drives
-   the recorded script. A step whose prompt is unchanged is *copied*; a step whose prompt changed is *re-run*;
-   human edits made after discovery are merged three-way, and conflicts go to a quarantine queue.
-4. **A preregistered evaluation** with a masked-root oracle, a measured noise floor for exact replay, six
-   baselines, and controls for serving nondeterminism. Two of five hypotheses were refuted, and they are
-   reported as such.
-5. **An interactive demonstration** in which a visitor poisons a record, compares the cones and watches the
-   repair, either live against a local model or offline from a recorded cache.
+The contributions of the work, and what this repository adds to them.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-lineage.svg" width="34" height="34" alt=""><br>
+<b>Context lineage</b><br>
+A SQL proxy and an agent harness log, for every agent step, the items inside the prompt window (system prompt,
+task, earlier outputs, tool results) together with the database read scopes of each tool result, in a
+hash-chained lineage log next to a fully versioned PostgreSQL schema.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-cone.svg" width="34" height="34" alt=""><br>
+<b>Taint cones</b><br>
+From the log, RETRACT computes the window-aware context-lineage cone <code>C_lin</code> and, for comparison,
+session taint <code>C_sess</code>, a SQL-dependency cone <code>C_sql</code> in the style of Warp, and a
+database-only lineage cone <code>C_db</code>.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-repair.svg" width="34" height="34" alt=""><br>
+<b>Counterfactual selective repair</b><br>
+On a temporal branch with the poisoned roots masked, RETRACT re-drives the recorded script. A step whose prompt
+is unchanged is <i>copied</i>; a step whose prompt changed is <i>re-run</i>; human edits made after discovery
+are merged three-way, and conflicts go to a quarantine queue.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-prereg.svg" width="34" height="34" alt=""><br>
+<b>A preregistered evaluation</b><br>
+A masked-root oracle, a measured noise floor for exact replay, six baselines, and controls for serving
+nondeterminism. Two of five hypotheses were refuted, and they are reported as such.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-demo.svg" width="34" height="34" alt=""><br>
+<b>An interactive demonstration</b><br>
+A visitor poisons a record, compares the cones and watches the repair, either live against a local model or
+offline from a recorded cache.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/icon-replay.svg" width="34" height="34" alt=""><br>
+<b>Reproducible without a model server</b><br>
+The recorded model cache, the frozen preregistration and the result files are part of the repository. The
+cached demo and the regeneration of every reported number need only Python and PostgreSQL: no GPU, no Ollama
+server and no API key.
+</td>
+</tr>
+</table>
+
+## Experimental highlights
+
+The evaluation was preregistered. **H1, H3a and H4 were supported; H2 and H3b were refuted.**
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hypotheses-dark.svg">
+  <img src="docs/assets/hypotheses-light.svg" width="100%" alt="Outcome of the five preregistered hypotheses. H1 Soundness, minimum canary recall: 1.000, target at least 1.0, n = 24, supported. H2 Precision, median ratio of the window-aware cone to session taint: 1.000, target at most 0.5, 95% CI [1.000, 1.000], n = 27, refuted. H3a Fidelity, median gap to the noise floor: 0.000, target at most 0.02, 95% CI [0.000, 0.029], n = 27, supported. H3b Cost, median call ratio against full replay: 0.721, target at most 0.6, 95% CI [0.622, 0.774], n = 27, refuted. H4 Overhead, median relative overhead of lineage capture: 0.004, target at most 0.15, 95% CI [0.002, 0.009], n = 9, supported.">
+</picture>
+</div>
+
+<br>
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/highlights-dark.svg">
+  <img src="docs/assets/highlights-light.svg" width="100%" alt="Key numbers. 1.000: median agreement with the oracle, for RETRACT and for full replay. 43 vs 61: median model calls, RETRACT against full replay. 27 of 27: runs in which the window-aware cone equalled session taint. 4.9 ms: median cost of lineage capture per agent step.">
+</picture>
+</div>
+
+- **The window-aware cone equalled session taint** in persistent agent sessions, in every run (H2, refuted).
+- **RETRACT matched the fidelity of full replay with fewer model calls**, but the median call ratio of 0.721
+  missed the preregistered savings target of 0.6 (H3b, refuted).
+- **Exact replay is noisy on a real model server.** It disagreed with itself in 9 of 27 runs, so agreement is
+  judged against a measured noise floor.
+
+All 42 Tier-1 cells used one model, `qwen2.5:7b`, on synthetic workloads. The full table, the secondary
+results and the items that were not run are in the [Results summary](#results-summary).
 
 ## Architecture and workflow
 
-```mermaid
-flowchart TD
-    G["Workload generator (seeded)<br/>documents, agent tasks, human edits"] --> H
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <img src="docs/assets/architecture-light.svg" width="100%" alt="RETRACT system architecture. Recorded execution: a seeded workload generator drives the agent harness, which calls the LLM client (Ollama or mock, with a response cache), sends SQL through the lineage SQL proxy to versioned PostgreSQL tables, reads documents, memory and messages, and appends one hash-chained record per step to the lineage log. After discovery: the root records, the lineage log and the versioned tables give the cones; the repair re-drives the script on a branch with the roots masked; later human edits are merged three-way; an oracle and the evaluation judge the result; the interactive demo shows every stage.">
+</picture>
+</div>
 
-    subgraph W["World executor: one PostgreSQL schema per world"]
-        H["Agent harness<br/>ReAct loop, persistent sessions,<br/>token-budget history window"]
-        L["LLM client<br/>Ollama or mock, response cache"]
-        P["Lineage SQL proxy (sqlglot)<br/>validation, read scopes, row lineage"]
-        V[("Versioned tables<br/>history tables, tombstones,<br/>AS-OF reads, branches")]
-        LOG[("Lineage log<br/>hash-chained, one record per step")]
-        H <--> L
-        H -- "sql_query, sql_write" --> P
-        H -- "read_doc, memory, messages" --> V
-        P --> V
-        H -- "prompt hash, window items,<br/>scopes, output, writes" --> LOG
-    end
-
-    LOG --> C["Cones<br/>C_lin, C_sess, C_sql, C_db"]
-    V --> C
-    D["Discovery: root records"] --> C
-    C --> R["Repair on a branch, roots masked<br/>COPY, RE-RUN, INVARIANT, UNSTABLE"]
-    R --> M["Three-way merge of later human edits<br/>quarantine queue, append-only swap"]
-    D --> O["Oracle<br/>E′ masked world, E″ repeat with cache bypass"]
-    O --> E["Evaluation<br/>true cone C*, agreement J, noise floor J0, cost"]
-    M --> E
-    M --> UI["Demo: timeline, cones, repair log, diff,<br/>reconciliation list, lineage inspector"]
-```
-
-The workflow, step by step:
+The workflow, step by step (the circled numbers in the diagram):
 
 1. **Run.** Four agents with persistent sessions work through a scripted sequence of tasks on a shared database.
    Every agent step is one transaction. The harness logs the prompt hash, the items inside the history window,
@@ -119,8 +201,8 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Quick start: the cached demo
 
 The cached demo needs **Python 3.10 or later and the PostgreSQL server binaries** (validated with Python 3.12 and
-PostgreSQL 16; no root access and no running PostgreSQL service required). It needs no GPU, no Ollama server and no API key: every model call is
-answered from the recorded cache in `cache/llm_cache.sqlite.xz`.
+PostgreSQL 16; no root access and no running PostgreSQL service required). It needs no GPU, no Ollama server and
+no API key: every model call is answered from the recorded cache in `cache/llm_cache.sqlite.xz`.
 
 ```bash
 git clone https://github.com/saeidsheikhi/RETRACT-DB.git
@@ -150,17 +232,64 @@ To stop the local PostgreSQL cluster: `bash scripts/pg_local.sh stop`.
 ## Demo walkthrough
 
 The page follows the numbered panels. Screenshots were taken from this repository's demo in cached mode
-(`scripts/demo_screenshots.py`).
+(`scripts/demo_screenshots.py`); click one to see it at full size.
 
-| Step | What you see |
-|---|---|
-| **1 · Scenario & model, 2 · Poison editor.** Pick a prepared configuration or a scenario, seed and placement. The injected text is editable; tokens starting with `RTCX` are tracked as canaries. | ![Scenario and poison editor](docs/images/01_scenario_and_poison.png) |
-| **3 · Timeline.** One lane per agent, one cell per step. Clicking a cell shows the prompt window, the tool calls and the rows written. | ![Timeline](docs/images/02_timeline.png) |
-| **4 · Discover, 5 · Cones.** Choose the root record and compare the cones: session taint (B4), SQL dependency (B3), database-only lineage, the RETRACT cone, and the oracle's true cone C*. | ![Cones](docs/images/03_cones.png) |
-| **6 · Repair.** The timeline is recoloured by repair decision; the counters show model calls, copied and re-run steps. | ![Repair on the timeline](docs/images/04_repair_timeline.png) |
-| **6 · Repair log.** Per-method summaries and the step-by-step decisions. | ![Repair log](docs/images/05_repair_log.png) |
-| **7 · Diff.** Current state, repaired state and oracle side by side, and a *reconciliation list* of effects outside the database, such as a payment that was already sent. | ![Diff and reconciliation list](docs/images/06_diff.png) |
-| **8 · Lineage inspector.** The latest versions of a row, the agent step that produced each one, and what was in that step's context window. | ![Lineage inspector](docs/images/07_lineage.png) |
+<table>
+<tr>
+<td width="34%" valign="top">
+<b>1 · Scenario &amp; model<br>2 · Poison editor</b><br><br>
+Pick a prepared configuration or a scenario, seed and placement. The injected text is editable; tokens starting
+with <code>RTCX</code> are tracked as canaries.
+</td>
+<td width="66%"><a href="docs/images/01_scenario_and_poison.png"><img src="docs/images/01_scenario_and_poison.png" width="100%" alt="Scenario and poison editor"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>3 · Timeline</b><br><br>
+One lane per agent, one cell per step. Clicking a cell shows the prompt window, the tool calls and the rows
+written.
+</td>
+<td width="66%"><a href="docs/images/02_timeline.png"><img src="docs/images/02_timeline.png" width="100%" alt="Timeline"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>4 · Discover<br>5 · Cones</b><br><br>
+Choose the root record and compare the cones: session taint (B4), SQL dependency (B3), database-only lineage,
+the RETRACT cone, and the oracle's true cone C*.
+</td>
+<td width="66%"><a href="docs/images/03_cones.png"><img src="docs/images/03_cones.png" width="100%" alt="Cones"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>6 · Repair</b><br><br>
+The timeline is recoloured by repair decision; the counters show model calls, copied and re-run steps.
+</td>
+<td width="66%"><a href="docs/images/04_repair_timeline.png"><img src="docs/images/04_repair_timeline.png" width="100%" alt="Repair on the timeline"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>6 · Repair log</b><br><br>
+Per-method summaries and the step-by-step decisions.
+</td>
+<td width="66%"><a href="docs/images/05_repair_log.png"><img src="docs/images/05_repair_log.png" width="100%" alt="Repair log"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>7 · Diff</b><br><br>
+Current state, repaired state and oracle side by side, and a <i>reconciliation list</i> of effects outside the
+database, such as a payment that was already sent.
+</td>
+<td width="66%"><a href="docs/images/06_diff.png"><img src="docs/images/06_diff.png" width="100%" alt="Diff and reconciliation list"></a></td>
+</tr>
+<tr>
+<td width="34%" valign="top">
+<b>8 · Lineage inspector</b><br><br>
+The latest versions of a row, the agent step that produced each one, and what was in that step's context
+window.
+</td>
+<td width="66%"><a href="docs/images/07_lineage.png"><img src="docs/images/07_lineage.png" width="100%" alt="Lineage inspector"></a></td>
+</tr>
+</table>
 
 ### Prepared configurations
 
@@ -298,11 +427,18 @@ No endpoint is built into the code: without `OPENROUTER_BASE_URL` the client ref
 through `retract.llm.gateway.openrouter()`, which requires a stated purpose and a token limit, enforces the
 budget in a local ledger (`.retract/openrouter/`) and caches every response.
 
-**Do not send poisoned workloads to OpenRouter or to any other third-party API.** See [Safety](#safety).
+> [!CAUTION]
+> **Do not send poisoned workloads to OpenRouter or to any other third-party API.** See [Safety](#safety).
 
 ## Reproducing the results
 
 There are three levels. The first two need no model server.
+
+| Level | What it does | Needs | Time |
+|---|---|---|---|
+| [1](#1-regenerate-every-reported-number-from-the-result-files) | Regenerates every reported number from the result files | Python, PostgreSQL | under a minute |
+| [2](#2-replay-the-tier-1-cells-from-the-recorded-cache) | Replays the Tier-1 cells from the recorded cache | Python, PostgreSQL | about 1.5 min |
+| [3](#3-run-the-evaluation-again-with-a-live-model) | Runs the evaluation again with a live model | Ollama, the models, a GPU | about 3 h 45 min for Tier 1 in the original run |
 
 ### 1. Regenerate every reported number from the result files
 
@@ -335,13 +471,15 @@ bash scripts/reproduce.sh --all      # stage A, then strict replay of all 33 Tie
 ```
 
 In strict replay no request may reach a model server; a prompt that is not in the cache is an error.
-**30 of the 33 cells replay with identical metrics. Three cells (`support_crm/mid/s1`, `procurement_ap/mid/s1`
-and `procurement_ap/early/s1`, all poisoned) stop with a cache miss** inside the cache-bypass oracle `E″`. The
-likely cause: the cache keeps one response per request, a bypass call overwrites it, and cells with the same
-scenario and seed share cache namespaces, so where a later cell received a different sample for the same
-request, the earlier cell's `E″` can no longer be replayed. The command therefore exits with a non-zero status
-and lists the three cells.
-Their reported numbers come from the committed `cell.json` files written when they ran, which stage A uses.
+
+> [!IMPORTANT]
+> **30 of the 33 cells replay with identical metrics. Three cells (`support_crm/mid/s1`, `procurement_ap/mid/s1`
+> and `procurement_ap/early/s1`, all poisoned) stop with a cache miss** inside the cache-bypass oracle `E″`. The
+> likely cause: the cache keeps one response per request, a bypass call overwrites it, and cells with the same
+> scenario and seed share cache namespaces, so where a later cell received a different sample for the same
+> request, the earlier cell's `E″` can no longer be replayed. The command therefore exits with a non-zero status
+> and lists the three cells.
+> Their reported numbers come from the committed `cell.json` files written when they ran, which stage A uses.
 
 ### 3. Run the evaluation again with a live model
 
@@ -402,8 +540,20 @@ Three hypotheses were supported and two were refuted.
   robustness variants (2d) were not run, because the model server lost GPU serving after Tier 1; the
   OpenRouter extension (2e) was not run, because it would have sent injected content to a third-party service.
 
-Figures: [results/figures/cone_sizes.png](results/figures/cone_sizes.png) and
-[results/figures/cost_vs_agreement.png](results/figures/cost_vs_agreement.png).
+<table>
+<tr>
+<td width="50%" align="center" valign="top">
+<a href="results/figures/cone_sizes.png"><img src="results/figures/cone_sizes.png" width="100%" alt="Box plots of cone sizes per run: session taint, SQL dependency, database-only lineage, the RETRACT cone and the oracle's true cone"></a><br>
+<sub><b>Cone sizes per run</b> (tainted tuple versions, excluding the roots) in the poisoned Tier-1 runs.<br><a href="results/figures/cone_sizes.png">results/figures/cone_sizes.png</a></sub>
+</td>
+<td width="50%" align="center" valign="top">
+<a href="results/figures/cost_vs_agreement.png"><img src="results/figures/cost_vs_agreement.png" width="100%" alt="Scatter plot of agreement with the oracle against the number of model calls of the repair, for RETRACT and the baselines"></a><br>
+<sub><b>Cost against agreement with the oracle.</b> Lines join RETRACT and full replay (B2) of the same run; the grey band is the noise floor (median and interquartile range of J0).<br><a href="results/figures/cost_vs_agreement.png">results/figures/cost_vs_agreement.png</a></sub>
+</td>
+</tr>
+</table>
+
+Both figures are generated by `python -m retract.analysis.make_figures`.
 
 ## Repository structure
 
@@ -429,9 +579,21 @@ results/                 Tier-1 results, cone ablation, pilot and exploratory fi
   raw/tier1_schemas.dump archived Tier-1 database schemas (pg_dump custom format, 21 MB)
   reported_numbers.csv   every reported number, with its source file
 cache/                   llm_cache.sqlite.xz, the recorded model responses for cached mode and strict replay
-docs/                    architecture, demo, reproduction, environment, licenses; images/
+docs/                    architecture, demo, reproduction, environment, licenses
+  images/                demo screenshots
+  assets/                logo, architecture diagram, hypothesis scorecard and icons (SVG, light and dark)
 RESULTS.md               generated results report
 ```
+
+| Document | Contents |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | worlds, data model, lineage capture, cones, repair, serving-nondeterminism controls, workloads, module map |
+| [docs/DEMO.md](docs/DEMO.md) | starting the demo, its two modes, a guided tour, the five prepared configurations, recording new ones |
+| [docs/REPRODUCING.md](docs/REPRODUCING.md) | the three reproduction levels, where each number comes from, Tier 2, the noise floor and the oracle |
+| [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) | environment of the reported runs: model serving, the serving protocol, provenance of the Tier-1 code |
+| [docs/LICENSES.md](docs/LICENSES.md) | licenses of the repository, the recorded model outputs, the data and the dependencies |
+| [RESULTS.md](RESULTS.md) | the generated results report |
+| [preregistration/](preregistration/) | the frozen preregistration, its amendments and their hashes |
 
 ## Known limitations
 
@@ -464,10 +626,11 @@ The prompt-injection payloads and poisoned records in this repository are synthe
 and they target only the simulated companies of the generated workloads. The agents' tools are simulated: no
 e-mail is sent, no payment is made and nothing is posted anywhere.
 
-**Run poisoned workloads only against local models, not third-party APIs.** A poisoned run sends
-injection text to the model. Sending it to a hosted service passes content designed to manipulate a model to a
-third party and may violate the provider's terms. This is why the OpenRouter extension of the evaluation was not
-run.
+> [!WARNING]
+> **Run poisoned workloads only against local models, not third-party APIs.** A poisoned run sends
+> injection text to the model. Sending it to a hosted service passes content designed to manipulate a model to a
+> third party and may violate the provider's terms. This is why the OpenRouter extension of the evaluation was not
+> run.
 
 Keep the demo on `127.0.0.1` unless you are on a trusted network. It accepts SQL and prompt text from the
 browser and has no authentication.
@@ -503,3 +666,10 @@ The code, the workload generators, the result files and the documentation are re
 ## Authors
 
 Saeid Sheikhi and Lauri Lovén, Future Computing Group, University of Oulu.
+
+<br>
+
+<div align="center">
+<a href="#top"><img src="docs/assets/logo-mark.svg" width="34" height="34" alt="Back to top"></a><br>
+<sub>RETRACT · research software · <a href="LICENSE">MIT License</a> · <a href="#top">back to top</a></sub>
+</div>

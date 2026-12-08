@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-labelledby="title desc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+  <title id="title">RETRACT: key numbers of the evaluation</title>
+  <desc id="desc">Key numbers of the Tier-1 evaluation. 1.000: median oracle agreement, RETRACT and full replay. 43 vs 61: median model calls, RETRACT vs full replay. 27 of 27: runs: window-aware cone equals session taint. 4.9 ms: median lineage capture per agent step.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .value { font-size: 30px; font-weight: 700; fill: #e6edf3; letter-spacing: -.01em; }
+    .d { font-size: 12px; fill: #9aa7b4; }
+  </style>
+  <g transform="translate(0 4)">
+    <rect x="0.5" y="0.5" width="224" height="103" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="16" y="18" width="4" height="68" rx="2" fill="#818cf8"/>
+    <text class="value" x="34" y="44">1.000</text>
+    <text class="d" x="34" y="66">median oracle agreement,</text>
+    <text class="d" x="34" y="82">RETRACT and full replay</text>
+  </g>
+  <g transform="translate(245 4)">
+    <rect x="0.5" y="0.5" width="224" height="103" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="16" y="18" width="4" height="68" rx="2" fill="#818cf8"/>
+    <text class="value" x="34" y="44">43 vs 61</text>
+    <text class="d" x="34" y="66">median model calls,</text>
+    <text class="d" x="34" y="82">RETRACT vs full replay</text>
+  </g>
+  <g transform="translate(490 4)">
+    <rect x="0.5" y="0.5" width="224" height="103" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="16" y="18" width="4" height="68" rx="2" fill="#818cf8"/>
+    <text class="value" x="34" y="44">27 of 27</text>
+    <text class="d" x="34" y="66">runs: window-aware cone</text>
+    <text class="d" x="34" y="82">equals session taint</text>
+  </g>
+  <g transform="translate(735 4)">
+    <rect x="0.5" y="0.5" width="224" height="103" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect x="16" y="18" width="4" height="68" rx="2" fill="#818cf8"/>
+    <text class="value" x="34" y="44">4.9 ms</text>
+    <text class="d" x="34" y="66">median lineage capture</text>
+    <text class="d" x="34" y="82">per agent step</text>
+  </g>
+</svg>
