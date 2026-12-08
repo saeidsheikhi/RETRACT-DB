@@ -1,0 +1,5 @@
+# Test dependencies (in addition to requirements.txt)
+-r requirements.txt
+pytest>=7.4,<10
+pytest-timeout>=2.2,<3
+hypothesis>=6.90,<7

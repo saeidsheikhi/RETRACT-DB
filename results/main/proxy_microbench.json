@@ -1,0 +1,93 @@
+{
+ "description": "    python -m project.eval.proxy_microbench [--reps 5]   -> results/main/proxy_microbench.json",
+ "run_id": "tier1_secondary-c672a72e1e",
+ "scenarios": [
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s1/poisoned",
+   "source_schema": "t1r_inve_m1_po_a",
+   "reps": 5,
+   "n_reads": 27,
+   "n_writes": 49,
+   "excluded": {
+    "reads": 0,
+    "writes": 0
+   },
+   "reads": {
+    "n": 27,
+    "median_on_ms": 0.604754313826561,
+    "median_off_ms": 0.5203075706958771,
+    "median_raw_ms": 0.055987387895584106,
+    "median_overhead_ratio_on_vs_off": 0.16225512348734283,
+    "median_added_ms_on_vs_off": 0.08600391447544098,
+    "p90_added_ms_on_vs_off": 0.10574236512184143
+   },
+   "writes": {
+    "n": 49,
+    "median_on_ms": 0.6587468087673187,
+    "median_off_ms": 0.6381962448358536,
+    "median_raw_ms": null,
+    "median_overhead_ratio_on_vs_off": 0.016007975503809835,
+    "median_added_ms_on_vs_off": 0.010991469025611877,
+    "p90_added_ms_on_vs_off": 0.042771920561790466
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "source_schema": "t1r_proc_m1_po_a",
+   "reps": 5,
+   "n_reads": 32,
+   "n_writes": 55,
+   "excluded": {
+    "reads": 1,
+    "writes": 11
+   },
+   "reads": {
+    "n": 31,
+    "median_on_ms": 1.0029729455709457,
+    "median_off_ms": 0.8671320974826813,
+    "median_raw_ms": 0.08127838373184204,
+    "median_overhead_ratio_on_vs_off": 0.20964400728260713,
+    "median_added_ms_on_vs_off": 0.15131384134292603,
+    "p90_added_ms_on_vs_off": 0.2639833837747574
+   },
+   "writes": {
+    "n": 44,
+    "median_on_ms": 0.6484044715762138,
+    "median_off_ms": 0.6517879664897919,
+    "median_raw_ms": null,
+    "median_overhead_ratio_on_vs_off": 0.03531650911122497,
+    "median_added_ms_on_vs_off": 0.020279549062252045,
+    "p90_added_ms_on_vs_off": 0.05712546408176422
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s1/poisoned",
+   "source_schema": "t1r_supp_m1_po_a",
+   "reps": 5,
+   "n_reads": 30,
+   "n_writes": 41,
+   "excluded": {
+    "reads": 0,
+    "writes": 1
+   },
+   "reads": {
+    "n": 30,
+    "median_on_ms": 1.0779136791825294,
+    "median_off_ms": 0.8572442457079887,
+    "median_raw_ms": 0.104561448097229,
+    "median_overhead_ratio_on_vs_off": 0.20486298493748067,
+    "median_added_ms_on_vs_off": 0.21683238446712494,
+    "p90_added_ms_on_vs_off": 0.28641894459724426
+   },
+   "writes": {
+    "n": 40,
+    "median_on_ms": 0.7219668477773666,
+    "median_off_ms": 0.6935717537999153,
+    "median_raw_ms": null,
+    "median_overhead_ratio_on_vs_off": 0.027844169018221177,
+    "median_added_ms_on_vs_off": 0.015673227608203888,
+    "p90_added_ms_on_vs_off": 0.06339512765407562
+   }
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "cell": {
+  "cell_id": "tier1/base/repair/procurement_ap/late/s2/poisoned",
+  "tier": "tier1",
+  "kind": "repair",
+  "scenario": "procurement_ap",
+  "placement": "late",
+  "seed": 2,
+  "control": null,
+  "model_role": "primary",
+  "history_budget": 1000,
+  "rounds": 10,
+  "max_steps": 5,
+  "row_cap": 15,
+  "order": null,
+  "variant": "base",
+  "population": [
+   "tier1_poisoned"
+  ]
+ },
+ "cones": {
+  "C_lin": {
+   "size": 9,
+   "n_steps": 29,
+   "canary_recall": 1.0,
+   "precision": 1.0,
+   "recall": 0.3076923076923077,
+   "tp": 8,
+   "n_flagged": 8,
+   "n_cstar": 26
+  },
+  "C_lin_no_window": {
+   "size": 9,
+   "n_steps": 29,
+   "canary_recall": 1.0,
+   "precision": 1.0,
+   "recall": 0.3076923076923077,
+   "tp": 8,
+   "n_flagged": 8,
+   "n_cstar": 26
+  },
+  "C_lin_no_cross_agent": {
+   "size": 7,
+   "n_steps": 14,
+   "canary_recall": 1.0,
+   "precision": 1.0,
+   "recall": 0.2692307692307692,
+   "tp": 7,
+   "n_flagged": 7,
+   "n_cstar": 26
+  }
+ },
+ "repairs": {},
+ "run_id": "tier2-5cd02a07ba"
+}

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retract-db"
+version = "1.0.0"
+description = "RETRACT: retroactive taint-cone repair for databases written by LLM agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Saeid Sheikhi" },
+  { name = "Lauri Lovén" },
+]
+keywords = ["LLM agents", "databases", "provenance", "lineage", "prompt injection", "repair", "PostgreSQL"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Topic :: Database",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn[standard]>=0.29,<1.0",
+  "pydantic>=2.5,<3",
+  "psycopg[binary]>=3.1,<4",
+  "sqlglot>=30.37,<31",
+  "scipy>=1.10,<2",
+  "matplotlib>=3.7,<4",
+  "httpx>=0.26,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4,<10", "pytest-timeout>=2.2,<3", "hypothesis>=6.90,<7"]
+screenshots = ["playwright>=1.40"]
+
+[project.urls]
+Repository = "https://github.com/saeidsheikhi/RETRACT-DB"
+
+[project.scripts]
+retract = "retract.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["retract*"]
+
+[tool.setuptools.package-data]
+"retract.ui" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+  "substrate: versioned database, SQL proxy and lineage log",
+  "workloads: agents, tools, workload, poison and canary generators",
+  "cone: taint-cone computation for RETRACT and the baselines",
+  "property: property-based soundness and non-interference tests",
+  "repair: counterfactual repair engine and repair baselines",
+  "live: needs a running Ollama server (not run by default)",
+  "slow: long-running tests",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

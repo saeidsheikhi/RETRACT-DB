@@ -1,0 +1,25 @@
+# Text files are stored and checked out with LF line endings on every platform, so that shell scripts run
+# and the checksums of the frozen preregistration and of the result files stay valid after a push from Windows.
+*               text=auto eol=lf
+
+*.sh            text eol=lf
+*.py            text eol=lf
+*.md            text eol=lf
+*.json          text eol=lf
+*.jsonl         text eol=lf
+*.csv           text eol=lf
+*.toml          text eol=lf
+*.txt           text eol=lf
+*.cff           text eol=lf
+*.html          text eol=lf
+*.css           text eol=lf
+*.js            text eol=lf
+SHA256SUMS      text eol=lf
+.env.example    text eol=lf
+
+# Binary files: never converted
+*.xz            binary
+*.gz            binary
+*.dump          binary
+*.png           binary
+*.sqlite        binary

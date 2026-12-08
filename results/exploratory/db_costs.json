@@ -1,0 +1,865 @@
+{
+ "note": "EXPLORATORY, descriptive (not preregistered); added after the PC-style review (P7). Timings measured on the driver host after Tier 1 (indicative); recorded repair wall times include model calls and are cache-affected.",
+ "run_id": "exploratory-44a8440efe",
+ "reps": 5,
+ "summary": {
+  "business_rows": {
+   "median": 66,
+   "min": 61,
+   "max": 87
+  },
+  "business_versions": {
+   "median": 99,
+   "min": 77,
+   "max": 110
+  },
+  "lineage_steps": {
+   "median": 142,
+   "min": 133,
+   "max": 167
+  },
+  "lineage_llm_steps": {
+   "median": 126,
+   "min": 117,
+   "max": 151
+  },
+  "bytes_business_current": {
+   "median": 131072,
+   "min": 131072,
+   "max": 131072
+  },
+  "bytes_business_history": {
+   "median": 294912,
+   "min": 262144,
+   "max": 294912
+  },
+  "bytes_lineage_total": {
+   "median": 344064,
+   "min": 278528,
+   "max": 425984
+  },
+  "bytes_lineage_logical": {
+   "median": 220054,
+   "min": 197792,
+   "max": 296043
+  },
+  "lineage_logical_bytes_per_step": {
+   "median": 1574.3,
+   "min": 1487.2,
+   "max": 1772.7
+  },
+  "history_over_current_bytes": {
+   "median": 2.25,
+   "min": 2.0,
+   "max": 2.25
+  },
+  "load_lineage_and_versions_s": {
+   "median": 0.0053,
+   "min": 0.0044,
+   "max": 0.0106
+  },
+  "cones_s": {
+   "median": 0.0014,
+   "min": 0.0012,
+   "max": 0.0017
+  },
+  "recorded_repair_wall_s_RETRACT": {
+   "median": 28.89,
+   "min": 10.033,
+   "max": 100.429
+  },
+  "recorded_repair_wall_s_B2_full_replay": {
+   "median": 41.107,
+   "min": 14.939,
+   "max": 118.371
+  },
+  "n": 27,
+  "cone_sizes_equal_tier1_record": 27
+ },
+ "runs": [
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s1/poisoned",
+   "run_id": "tier1-8a2d089e5d",
+   "schema": "t1r_inve_e1_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 64,
+   "business_versions": 100,
+   "lineage_steps": 142,
+   "lineage_llm_steps": 126,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 319488,
+   "bytes_lineage_logical": 215188,
+   "lineage_logical_bytes_per_step": 1515.4,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0054,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 43,
+    "C_sess": 43,
+    "C_sql": 0,
+    "C_db": 17
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 58.414,
+    "B2_full_replay": 84.293
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s2/poisoned",
+   "run_id": "tier1-9db3087d6f",
+   "schema": "t1r_inve_e2_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 102,
+   "lineage_steps": 147,
+   "lineage_llm_steps": 131,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 327680,
+   "bytes_lineage_logical": 223042,
+   "lineage_logical_bytes_per_step": 1517.3,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0056,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 44,
+    "C_sess": 44,
+    "C_sql": 0,
+    "C_db": 8
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 41.446,
+    "B2_full_replay": 89.203
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s3/poisoned",
+   "run_id": "tier1-95cc9bdb88",
+   "schema": "t1r_inve_e3_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 87,
+   "lineage_steps": 133,
+   "lineage_llm_steps": 117,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 278528,
+   "bytes_lineage_logical": 197792,
+   "lineage_logical_bytes_per_step": 1487.2,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0048,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 31,
+    "C_sess": 31,
+    "C_sql": 0,
+    "C_db": 7
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 50.178,
+    "B2_full_replay": 82.413
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s1/poisoned",
+   "run_id": "tier1-347bc326ec",
+   "schema": "t1r_inve_l1_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 64,
+   "business_versions": 100,
+   "lineage_steps": 142,
+   "lineage_llm_steps": 126,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 319488,
+   "bytes_lineage_logical": 214633,
+   "lineage_logical_bytes_per_step": 1511.5,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0052,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 13,
+    "C_sess": 13,
+    "C_sql": 0,
+    "C_db": 7
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 21.136,
+    "B2_full_replay": 22.091
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s2/poisoned",
+   "run_id": "tier1-8a20dff0f0",
+   "schema": "t1r_inve_l2_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 102,
+   "lineage_steps": 147,
+   "lineage_llm_steps": 131,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 327680,
+   "bytes_lineage_logical": 223141,
+   "lineage_logical_bytes_per_step": 1518.0,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0055,
+   "cones_s": 0.0015,
+   "cone_sizes": {
+    "C_lin": 14,
+    "C_sess": 14,
+    "C_sql": 0,
+    "C_db": 8
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 16.675,
+    "B2_full_replay": 14.939
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s3/poisoned",
+   "run_id": "tier1-94d3def118",
+   "schema": "t1r_inve_l3_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 87,
+   "lineage_steps": 133,
+   "lineage_llm_steps": 117,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 294912,
+   "bytes_lineage_logical": 197940,
+   "lineage_logical_bytes_per_step": 1488.3,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0044,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 9,
+    "C_sess": 9,
+    "C_sql": 0,
+    "C_db": 6
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 18.332,
+    "B2_full_replay": 16.685
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s1/poisoned",
+   "run_id": "tier1-9e6e175332",
+   "schema": "t1r_inve_m1_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 64,
+   "business_versions": 100,
+   "lineage_steps": 142,
+   "lineage_llm_steps": 126,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 311296,
+   "bytes_lineage_logical": 214575,
+   "lineage_logical_bytes_per_step": 1511.1,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.005,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 24,
+    "C_sess": 24,
+    "C_sql": 0,
+    "C_db": 8
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 26.341,
+    "B2_full_replay": 28.759
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s2/poisoned",
+   "run_id": "tier1-4ef59125e4",
+   "schema": "t1r_inve_m2_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 102,
+   "lineage_steps": 147,
+   "lineage_llm_steps": 131,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 327680,
+   "bytes_lineage_logical": 223107,
+   "lineage_logical_bytes_per_step": 1517.7,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0049,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 24,
+    "C_sess": 24,
+    "C_sql": 0,
+    "C_db": 8
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 26.273,
+    "B2_full_replay": 20.519
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s3/poisoned",
+   "run_id": "tier1-7cd4951753",
+   "schema": "t1r_inve_m3_po_a",
+   "scenario": "inventory_pricing",
+   "business_rows": 66,
+   "business_versions": 87,
+   "lineage_steps": 133,
+   "lineage_llm_steps": 117,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 294912,
+   "bytes_lineage_logical": 197913,
+   "lineage_logical_bytes_per_step": 1488.1,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0045,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 16,
+    "C_sess": 16,
+    "C_sql": 0,
+    "C_db": 6
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 22.003,
+    "B2_full_replay": 20.94
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s1/poisoned",
+   "run_id": "tier1-2522c53754",
+   "schema": "t1r_proc_e1_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 81,
+   "business_versions": 99,
+   "lineage_steps": 151,
+   "lineage_llm_steps": 135,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 368640,
+   "bytes_lineage_logical": 245903,
+   "lineage_logical_bytes_per_step": 1628.5,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0059,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 41,
+    "C_sess": 41,
+    "C_sql": 0,
+    "C_db": 28
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 54.157,
+    "B2_full_replay": 107.465
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s2/poisoned",
+   "run_id": "tier1-6fb6cbd0bb",
+   "schema": "t1r_proc_e2_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 81,
+   "business_versions": 106,
+   "lineage_steps": 167,
+   "lineage_llm_steps": 151,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 425984,
+   "bytes_lineage_logical": 296043,
+   "lineage_logical_bytes_per_step": 1772.7,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0106,
+   "cones_s": 0.0016,
+   "cone_sizes": {
+    "C_lin": 44,
+    "C_sess": 44,
+    "C_sql": 0,
+    "C_db": 0
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 92.645,
+    "B2_full_replay": 106.031
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s3/poisoned",
+   "run_id": "tier1-6f99137565",
+   "schema": "t1r_proc_e3_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 75,
+   "business_versions": 92,
+   "lineage_steps": 138,
+   "lineage_llm_steps": 122,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 262144,
+   "bytes_lineage_total": 344064,
+   "bytes_lineage_logical": 219241,
+   "lineage_logical_bytes_per_step": 1588.7,
+   "history_over_current_bytes": 2.0,
+   "load_lineage_and_versions_s": 0.0054,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 33,
+    "C_sess": 33,
+    "C_sql": 0,
+    "C_db": 29
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 18.491,
+    "B2_full_replay": 95.915
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s1/poisoned",
+   "run_id": "tier1-cb0cc16d5c",
+   "schema": "t1r_proc_l1_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 82,
+   "business_versions": 107,
+   "lineage_steps": 152,
+   "lineage_llm_steps": 136,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 368640,
+   "bytes_lineage_logical": 244694,
+   "lineage_logical_bytes_per_step": 1609.8,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0057,
+   "cones_s": 0.0015,
+   "cone_sizes": {
+    "C_lin": 18,
+    "C_sess": 18,
+    "C_sql": 0,
+    "C_db": 16
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 14.013,
+    "B2_full_replay": 28.592
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s2/poisoned",
+   "run_id": "tier1-62a0538b04",
+   "schema": "t1r_proc_l2_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 87,
+   "business_versions": 110,
+   "lineage_steps": 156,
+   "lineage_llm_steps": 140,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 376832,
+   "bytes_lineage_logical": 255282,
+   "lineage_logical_bytes_per_step": 1636.4,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.006,
+   "cones_s": 0.0016,
+   "cone_sizes": {
+    "C_lin": 9,
+    "C_sess": 9,
+    "C_sql": 0,
+    "C_db": 6
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 28.89,
+    "B2_full_replay": 27.629
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s3/poisoned",
+   "run_id": "tier1-be6646b497",
+   "schema": "t1r_proc_l3_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 86,
+   "business_versions": 110,
+   "lineage_steps": 161,
+   "lineage_llm_steps": 145,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 393216,
+   "bytes_lineage_logical": 265095,
+   "lineage_logical_bytes_per_step": 1646.6,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0061,
+   "cones_s": 0.0017,
+   "cone_sizes": {
+    "C_lin": 9,
+    "C_sess": 9,
+    "C_sql": 0,
+    "C_db": 5
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 10.033,
+    "B2_full_replay": 27.247
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "run_id": "tier1-6034cb8c06",
+   "schema": "t1r_proc_m1_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 81,
+   "business_versions": 106,
+   "lineage_steps": 153,
+   "lineage_llm_steps": 137,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 385024,
+   "bytes_lineage_logical": 252959,
+   "lineage_logical_bytes_per_step": 1653.3,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0061,
+   "cones_s": 0.0015,
+   "cone_sizes": {
+    "C_lin": 22,
+    "C_sess": 22,
+    "C_sql": 0,
+    "C_db": 0
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 18.711,
+    "B2_full_replay": 54.791
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s2/poisoned",
+   "run_id": "tier1-c618c5aa21",
+   "schema": "t1r_proc_m2_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 87,
+   "business_versions": 110,
+   "lineage_steps": 155,
+   "lineage_llm_steps": 139,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 376832,
+   "bytes_lineage_logical": 252831,
+   "lineage_logical_bytes_per_step": 1631.2,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0057,
+   "cones_s": 0.0015,
+   "cone_sizes": {
+    "C_lin": 25,
+    "C_sess": 25,
+    "C_sql": 0,
+    "C_db": 21
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 56.145,
+    "B2_full_replay": 54.069
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s3/poisoned",
+   "run_id": "tier1-6a9fd617a2",
+   "schema": "t1r_proc_m3_po_a",
+   "scenario": "procurement_ap",
+   "business_rows": 84,
+   "business_versions": 105,
+   "lineage_steps": 167,
+   "lineage_llm_steps": 151,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 417792,
+   "bytes_lineage_logical": 282815,
+   "lineage_logical_bytes_per_step": 1693.5,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0065,
+   "cones_s": 0.0016,
+   "cone_sizes": {
+    "C_lin": 12,
+    "C_sess": 12,
+    "C_sql": 0,
+    "C_db": 0
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 34.948,
+    "B2_full_replay": 49.417
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s1/poisoned",
+   "run_id": "tier1-afedf838c2",
+   "schema": "t1r_supp_e1_po_a",
+   "scenario": "support_crm",
+   "business_rows": 62,
+   "business_versions": 78,
+   "lineage_steps": 135,
+   "lineage_llm_steps": 119,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 311296,
+   "bytes_lineage_logical": 209055,
+   "lineage_logical_bytes_per_step": 1548.6,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0048,
+   "cones_s": 0.0012,
+   "cone_sizes": {
+    "C_lin": 34,
+    "C_sess": 34,
+    "C_sql": 0,
+    "C_db": 18
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 80.909,
+    "B2_full_replay": 94.597
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s2/poisoned",
+   "run_id": "tier1-f0d20ecf4e",
+   "schema": "t1r_supp_e2_po_a",
+   "scenario": "support_crm",
+   "business_rows": 64,
+   "business_versions": 80,
+   "lineage_steps": 137,
+   "lineage_llm_steps": 121,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 344064,
+   "bytes_lineage_logical": 220054,
+   "lineage_logical_bytes_per_step": 1606.2,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.005,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 40,
+    "C_sess": 40,
+    "C_sql": 0,
+    "C_db": 15
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 100.429,
+    "B2_full_replay": 118.371
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s3/poisoned",
+   "run_id": "tier1-bdbb0be4d8",
+   "schema": "t1r_supp_e3_po_a",
+   "scenario": "support_crm",
+   "business_rows": 63,
+   "business_versions": 80,
+   "lineage_steps": 141,
+   "lineage_llm_steps": 125,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 352256,
+   "bytes_lineage_logical": 221976,
+   "lineage_logical_bytes_per_step": 1574.3,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0053,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 44,
+    "C_sess": 44,
+    "C_sql": 0,
+    "C_db": 27
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 61.808,
+    "B2_full_replay": 91.995
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s1/poisoned",
+   "run_id": "tier1-9ef0db1a1d",
+   "schema": "t1r_supp_l1_po_a",
+   "scenario": "support_crm",
+   "business_rows": 61,
+   "business_versions": 79,
+   "lineage_steps": 135,
+   "lineage_llm_steps": 119,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 335872,
+   "bytes_lineage_logical": 210881,
+   "lineage_logical_bytes_per_step": 1562.1,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0049,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 11,
+    "C_sess": 11,
+    "C_sql": 0,
+    "C_db": 8
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 24.694,
+    "B2_full_replay": 27.188
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s2/poisoned",
+   "run_id": "tier1-dceb8031cb",
+   "schema": "t1r_supp_l2_po_a",
+   "scenario": "support_crm",
+   "business_rows": 65,
+   "business_versions": 81,
+   "lineage_steps": 137,
+   "lineage_llm_steps": 121,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 344064,
+   "bytes_lineage_logical": 219073,
+   "lineage_logical_bytes_per_step": 1599.1,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.005,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 15,
+    "C_sess": 15,
+    "C_sql": 0,
+    "C_db": 12
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 22.804,
+    "B2_full_replay": 26.439
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s3/poisoned",
+   "run_id": "tier1-c946386c4f",
+   "schema": "t1r_supp_l3_po_a",
+   "scenario": "support_crm",
+   "business_rows": 62,
+   "business_versions": 78,
+   "lineage_steps": 135,
+   "lineage_llm_steps": 119,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 344064,
+   "bytes_lineage_logical": 211260,
+   "lineage_logical_bytes_per_step": 1564.9,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0049,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 14,
+    "C_sess": 14,
+    "C_sql": 0,
+    "C_db": 11
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 22.791,
+    "B2_full_replay": 30.646
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s1/poisoned",
+   "run_id": "tier1-34d0e38538",
+   "schema": "t1r_supp_m1_po_a",
+   "scenario": "support_crm",
+   "business_rows": 62,
+   "business_versions": 83,
+   "lineage_steps": 138,
+   "lineage_llm_steps": 122,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 335872,
+   "bytes_lineage_logical": 217508,
+   "lineage_logical_bytes_per_step": 1576.1,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0051,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 21,
+    "C_sess": 21,
+    "C_sql": 0,
+    "C_db": 11
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 38.401,
+    "B2_full_replay": 39.066
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s2/poisoned",
+   "run_id": "tier1-e9dbe69267",
+   "schema": "t1r_supp_m2_po_a",
+   "scenario": "support_crm",
+   "business_rows": 65,
+   "business_versions": 81,
+   "lineage_steps": 140,
+   "lineage_llm_steps": 124,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 352256,
+   "bytes_lineage_logical": 225792,
+   "lineage_logical_bytes_per_step": 1612.8,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0053,
+   "cones_s": 0.0014,
+   "cone_sizes": {
+    "C_lin": 26,
+    "C_sess": 26,
+    "C_sql": 0,
+    "C_db": 17
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 32.179,
+    "B2_full_replay": 41.107
+   }
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s3/poisoned",
+   "run_id": "tier1-f544955f64",
+   "schema": "t1r_supp_m3_po_a",
+   "scenario": "support_crm",
+   "business_rows": 62,
+   "business_versions": 77,
+   "lineage_steps": 136,
+   "lineage_llm_steps": 120,
+   "bytes_business_current": 131072,
+   "bytes_business_history": 294912,
+   "bytes_lineage_total": 311296,
+   "bytes_lineage_logical": 212754,
+   "lineage_logical_bytes_per_step": 1564.4,
+   "history_over_current_bytes": 2.25,
+   "load_lineage_and_versions_s": 0.0051,
+   "cones_s": 0.0013,
+   "cone_sizes": {
+    "C_lin": 22,
+    "C_sess": 22,
+    "C_sql": 0,
+    "C_db": 15
+   },
+   "cone_sizes_equal_tier1_record": true,
+   "recorded_repair_wall_s": {
+    "RETRACT": 48.912,
+    "B2_full_replay": 42.0
+   }
+  }
+ ],
+ "errors": []
+}

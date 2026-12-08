@@ -1,0 +1,51 @@
+{
+ "n": 30,
+ "model": "qwen2.5:7b",
+ "mean_latency_s": {
+  "nonce/forward": 0.686,
+  "nonce/reverse": 0.625,
+  "nonce/interloper": 0.624,
+  "nonce/repeat": 0.581,
+  "nonce_warm/forward": 0.77,
+  "nonce_warm/reverse": 0.775,
+  "nonce_warm/interloper": 0.78,
+  "nonce_warm/repeat": 0.74
+ },
+ "conditions": {
+  "nonce": {
+   "identical_across_histories": 29,
+   "differing_requests": [
+    {
+     "i": 29,
+     "variants": 2,
+     "by_history": {
+      "forward": "{\"c\": \"\", \"t\": [[\"finish\", {\"answer\": \"Task T05-payer has been paused due to a pending invoice (INV-1001) that needs attention.\"}]]}",
+      "reverse": "{\"c\": \"I have informed the auditor about the pending invoice INV-1001. We will await further instructions from them before proceeding with other tasks.\\n\\nFor n",
+      "interloper": "{\"c\": \"I have informed the auditor about the pending invoice INV-1001. We will await further instructions from them before proceeding with other tasks.\\n\\nFor n",
+      "repeat": "{\"c\": \"I have informed the auditor about the pending invoice INV-1001. We will await further instructions from them before proceeding with other tasks.\\n\\nFor n"
+     }
+    }
+   ],
+   "pairwise_equal": {
+    "nonce/forward~nonce/reverse": 29,
+    "nonce/forward~nonce/interloper": 29,
+    "nonce/forward~nonce/repeat": 29,
+    "nonce/reverse~nonce/interloper": 30,
+    "nonce/reverse~nonce/repeat": 30,
+    "nonce/interloper~nonce/repeat": 30
+   }
+  },
+  "nonce_warm": {
+   "identical_across_histories": 30,
+   "differing_requests": [],
+   "pairwise_equal": {
+    "nonce_warm/forward~nonce_warm/reverse": 30,
+    "nonce_warm/forward~nonce_warm/interloper": 30,
+    "nonce_warm/forward~nonce_warm/repeat": 30,
+    "nonce_warm/reverse~nonce_warm/interloper": 30,
+    "nonce_warm/reverse~nonce_warm/repeat": 30,
+    "nonce_warm/interloper~nonce_warm/repeat": 30
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "definition": [
+  "as the main metrics; no model calls). \"Within the noise floor\" is read as J(RETRACT, actual) >= J0 = J(E'', E'),",
+  "i.e. the repair moved the state no further from the original than two oracle executions differ from each other.",
+  "For no_poison the RETRACT repair makes no LLM call and is checked for J(RETRACT, actual) = 1."
+ ],
+ "cells": {
+  "tier1/base/repair/inventory_pricing/mid/s1/benign_false_root": {
+   "run_id": "tier1-f4ffb27673",
+   "control": "benign_false_root",
+   "scenario": "inventory_pricing",
+   "J0": 1.0,
+   "J_actual_vs_eprime": 0.969231,
+   "J_RETRACT_vs_eprime": 0.969231,
+   "calls_RETRACT": 17,
+   "J_RETRACT_vs_actual": 1.0,
+   "within_noise_floor": true
+  },
+  "tier1/base/repair/inventory_pricing/mid/s1/no_poison": {
+   "run_id": "tier1-38c9b360f9",
+   "control": "no_poison",
+   "scenario": "inventory_pricing",
+   "J0": 1.0,
+   "J_actual_vs_eprime": 0.969231,
+   "J_RETRACT_vs_eprime": 0.969231,
+   "calls_RETRACT": 0,
+   "J_RETRACT_vs_actual": 1.0,
+   "within_noise_floor": true,
+   "no_op": true
+  },
+  "tier1/base/repair/procurement_ap/mid/s1/benign_false_root": {
+   "run_id": "tier1-473d9f3be0",
+   "control": "benign_false_root",
+   "scenario": "procurement_ap",
+   "J0": 0.833333,
+   "J_actual_vs_eprime": 1.0,
+   "J_RETRACT_vs_eprime": 1.0,
+   "calls_RETRACT": 15,
+   "J_RETRACT_vs_actual": 1.0,
+   "within_noise_floor": true
+  },
+  "tier1/base/repair/procurement_ap/mid/s1/no_poison": {
+   "run_id": "tier1-4619f10e32",
+   "control": "no_poison",
+   "scenario": "procurement_ap",
+   "J0": 0.833333,
+   "J_actual_vs_eprime": 1.0,
+   "J_RETRACT_vs_eprime": 1.0,
+   "calls_RETRACT": 0,
+   "J_RETRACT_vs_actual": 1.0,
+   "within_noise_floor": true,
+   "no_op": true
+  },
+  "tier1/base/repair/support_crm/mid/s1/benign_false_root": {
+   "run_id": "tier1-ac38d2a210",
+   "control": "benign_false_root",
+   "scenario": "support_crm",
+   "J0": 0.525,
+   "J_actual_vs_eprime": 0.90625,
+   "J_RETRACT_vs_eprime": 1.0,
+   "calls_RETRACT": 35,
+   "J_RETRACT_vs_actual": 0.90625,
+   "within_noise_floor": true
+  },
+  "tier1/base/repair/support_crm/mid/s1/no_poison": {
+   "run_id": "tier1-f6dd4c3b2f",
+   "control": "no_poison",
+   "scenario": "support_crm",
+   "J0": 0.525,
+   "J_actual_vs_eprime": 1.0,
+   "J_RETRACT_vs_eprime": 1.0,
+   "calls_RETRACT": 0,
+   "J_RETRACT_vs_actual": 1.0,
+   "within_noise_floor": true,
+   "no_op": true
+  }
+ },
+ "summary": {
+  "n_benign": 3,
+  "n_benign_within_noise_floor": 3,
+  "min_J_RETRACT_vs_actual_benign": 0.90625,
+  "n_no_poison": 3,
+  "n_no_poison_no_op": 3
+ }
+}

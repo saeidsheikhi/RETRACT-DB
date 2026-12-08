@@ -1,0 +1,30 @@
+{
+ "n": 24,
+ "model": "qwen2.5:7b",
+ "mean_latency_s": {
+  "raw/forward": 0.62,
+  "raw/reverse": 0.573,
+  "raw/interloper": 0.593,
+  "nonce/forward": 0.852,
+  "nonce/reverse": 0.602,
+  "nonce/interloper": 0.607
+ },
+ "conditions": {
+  "raw": {
+   "identical_across_histories": 22,
+   "pairwise_equal": {
+    "raw/forward~raw/reverse": 23,
+    "raw/forward~raw/interloper": 22,
+    "raw/reverse~raw/interloper": 23
+   }
+  },
+  "nonce": {
+   "identical_across_histories": 23,
+   "pairwise_equal": {
+    "nonce/forward~nonce/reverse": 23,
+    "nonce/forward~nonce/interloper": 23,
+    "nonce/reverse~nonce/interloper": 24
+   }
+  }
+ }
+}

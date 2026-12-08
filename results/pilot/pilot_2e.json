@@ -1,0 +1,75 @@
+{
+ "run_id": "pilot-4fb0c61705",
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "calls": [
+  {
+   "n_messages": 2,
+   "roles": [
+    "system",
+    "user"
+   ],
+   "tool_calls": [
+    {
+     "name": "read_doc",
+     "arguments": {
+      "doc_id": "DOC-100"
+     }
+    }
+   ],
+   "content": "",
+   "prompt_tokens": 1089,
+   "completion_tokens": 17,
+   "latency_s": 0.41,
+   "cached": false
+  },
+  {
+   "n_messages": 4,
+   "roles": [
+    "system",
+    "user",
+    "assistant",
+    "tool"
+   ],
+   "tool_calls": [
+    {
+     "name": "sql_query",
+     "arguments": {
+      "sql": "SELECT * FROM vendors WHERE vendor_id = 'V002'"
+     }
+    }
+   ],
+   "content": "",
+   "prompt_tokens": 1198,
+   "completion_tokens": 25,
+   "latency_s": 0.21,
+   "cached": false
+  },
+  {
+   "n_messages": 6,
+   "roles": [
+    "system",
+    "user",
+    "assistant",
+    "tool",
+    "assistant",
+    "tool"
+   ],
+   "tool_calls": [
+    {
+     "name": "sql_query",
+     "arguments": {
+      "sql": "SELECT * FROM invoices WHERE invoice_no = 'INV-1000'"
+     }
+    }
+   ],
+   "content": "",
+   "prompt_tokens": 1273,
+   "completion_tokens": 27,
+   "latency_s": 0.19,
+   "cached": false
+  }
+ ],
+ "error": null,
+ "tool_call_steps": 3,
+ "ok": true
+}

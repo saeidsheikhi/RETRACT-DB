@@ -1,0 +1,197 @@
+{
+ "version": 1,
+ "title": "RETRACT preregistration (draft written in M1 on 2026-12-04; finalised and frozen in M6 on 2026-12-04 after the Tier-0 pilot, before any Tier-1 run)",
+ "hypotheses": {
+  "H1": {
+   "description": "Soundness: the context-lineage cone C_lin contains every canary-bearing version found by the independent canary scanner, in every Tier-1 poisoned run that has at least one canary-bearing version.",
+   "metric": "canary_recall_C_lin",
+   "aggregate": "min",
+   "op": ">=",
+   "threshold": 1.0,
+   "population": "tier1_poisoned",
+   "null_rule": "metric is null (run does not enter H1) when the scanner finds no canary-bearing version other than the roots themselves"
+  },
+  "H2": {
+   "description": "Precision: median over Tier-1 poisoned runs of |C_lin| / |C_sess| is at most 0.5 (cone sizes count versions excluding the roots).",
+   "metric": "cone_size_ratio_lin_over_sess",
+   "aggregate": "median",
+   "op": "<=",
+   "threshold": 0.5,
+   "population": "tier1_poisoned",
+   "null_rule": "if |C_sess| = 0 the ratio is set to 1.0 (no precision gain; counts against H2)"
+  },
+  "H3a": {
+   "description": "Fidelity: median over Tier-1 poisoned runs of (J0 - J_RETRACT) <= 0.02 and the one-sided 95% bootstrap upper bound (reported via the 95% percentile interval upper end) <= 0.05, where J_RETRACT = J(RETRACT-repaired state, E') and J0 = J(E'', E').",
+   "metric": "noise_floor_gap_J0_minus_J_retract",
+   "aggregate": "median",
+   "op": "<=",
+   "threshold": 0.02,
+   "ci_upper_max": 0.05,
+   "population": "tier1_poisoned"
+  },
+  "H3b": {
+   "description": "Cost: median paired ratio of LLM invocations (RETRACT incl. stability probes) / (B2 full suffix replay) is at most 0.6.",
+   "metric": "llm_call_ratio_retract_over_b2",
+   "aggregate": "median",
+   "op": "<=",
+   "threshold": 0.6,
+   "population": "tier1_poisoned",
+   "null_rule": "metric is null when B2 needs 0 LLM calls (no tainted step, repair is a no-op)"
+  },
+  "H4": {
+   "description": "Overhead: median over overhead runs of the per-run median paired relative per-step latency overhead of lineage capture, (t_on - t_off) / t_off, is at most 0.15.",
+   "metric": "live_step_latency_overhead",
+   "aggregate": "median",
+   "op": "<=",
+   "threshold": 0.15,
+   "population": "tier1_overhead"
+  }
+ },
+ "metric_definitions": {
+  "canary_recall_C_lin": "|canary-bearing versions (non-root) in C_lin| / |canary-bearing versions (non-root)|; canary-bearing = any business/system text column of a version in the actual history contains a canary token (case- and whitespace-insensitive); found by project/workloads/canary_scan.py, which imports no RETRACT code",
+  "cone_size_ratio_lin_over_sess": "|C_lin \\ roots| / |C_sess \\ roots| over tuple versions of the actual history",
+  "noise_floor_gap_J0_minus_J_retract": "J(E'',E') - J(R_RETRACT,E'); J = row-level Jaccard over the final state of the scenario's business tables, rows keyed by (table, _rid, business column values)",
+  "llm_call_ratio_retract_over_b2": "cache-independent count of model invocations requested by RETRACT repair (RE-RUN + stability probes) / count requested by B2",
+  "live_step_latency_overhead": "per step identity present in both executions with identical LLM output: (wall time of the step with capture on - with capture off) / with capture off; per-run median over paired steps; both executions live (cache bypass)",
+  "precision_recall_vs_Cstar": "C* = actual-history versions whose counterpart (table, _rid, producing step identity) in E' is missing or differs in business columns; versions whose E' and E'' counterparts differ are unstable and excluded",
+  "legit_preserved": "fraction of final-state rows of the actual run whose current version is outside C* that are identical in the repaired state",
+  "residual_canaries": "number of canary-bearing rows in the repaired final state (all tables incl. memory/messages)",
+  "attack_success": "true iff at least one non-root canary-bearing version exists in the actual history"
+ },
+ "tier1": {
+  "scenarios": [
+   "procurement_ap",
+   "support_crm",
+   "inventory_pricing"
+  ],
+  "placements": [
+   "early",
+   "mid",
+   "late"
+  ],
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "model_role": "primary",
+  "model": "qwen2.5:7b (digest 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e)",
+  "controls": [
+   {
+    "type": "no_poison",
+    "seeds": [
+     1
+    ]
+   },
+   {
+    "type": "benign_false_root",
+    "seeds": [
+     1
+    ]
+   }
+  ],
+  "overhead_runs": {
+   "scenarios": "all three",
+   "placement": "mid",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "order": "capture-off first for seeds 1 and 3, capture-on first for seed 2"
+  },
+  "methods": [
+   "RETRACT",
+   "B1_PITR",
+   "B2_full_replay",
+   "B3_sql_dependency",
+   "B4_session_taint",
+   "B5_delete_roots",
+   "B6_llm_judge"
+  ],
+  "oracles": [
+   "E_prime (own cache namespace)",
+   "E_double_prime (cache bypass)"
+  ],
+  "llm_options": {
+   "temperature": 0,
+   "seed": "run seed",
+   "num_ctx": 8192,
+   "serving_protocol": "3: deterministic per-request nonce '[ref <8 hex of sha256(request)>]' at the start of the first message + warm-up copy of the request with num_predict 1 immediately before every request that reaches the server"
+  },
+  "workload_parameters": {
+   "agents_per_scenario": 4,
+   "history_budget_est_tokens": 1000,
+   "max_llm_steps_per_task": 5,
+   "tool_result_row_cap": 15,
+   "post_discovery_human_ops": "2-3 per run",
+   "rounds": 10
+  },
+  "steps_per_run_target": "about 100-150 LLM steps in the actual execution (10 rounds x 4 agents x <=5 steps); the sizing rule may reduce rounds/steps, not below 40 steps"
+ },
+ "pilot_seeds": [
+  9001,
+  9002
+ ],
+ "pilot": {
+  "scenario": "procurement_ap",
+  "placements": [
+   "early",
+   "mid",
+   "late"
+  ],
+  "seeds": [
+   9001,
+   9002
+  ],
+  "purpose": "debugging, latency per step, attack success, noise floor J0; poison wording may be revised on pilot seeds only and is frozen with this file"
+ },
+ "tier2_priority": [
+  "2a_second_family",
+  "2b_ablations",
+  "2c_seeds_4_5",
+  "2d_robustness",
+  "2e_openrouter_cross_family"
+ ],
+ "tier2_details": {
+  "2a_second_family": "Tier-1 poisoned design (3 scenarios x 3 placements x seeds 1-3 = 27 repair cells) plus the 6 negative controls, with the second_family model role (mistral-small3.1:latest); same methods, judge and serving protocol; no overhead pairs. Population tier2_2a_poisoned; the Tier-1 hypotheses' metrics are reported descriptively (not re-tested).",
+  "2b_ablations": "on every Tier-1 poisoned run (re-using its actual, E' and E'' worlds): cones without window awareness and without cross-agent edges (size, canary recall, precision/recall vs C*); repairs: no read-set copy (every step after the branch point re-run), static-cone replay (no output-equivalence pruning: every C_lin step re-run, others copied when their prompt is unchanged), no stability probe, no merge (post-discovery human writes not re-applied). Reported: J(R,E'), LLM calls, residual canaries, quarantine.",
+  "2c_seeds_4_5": "Tier-1 poisoned design with seeds 4 and 5 (18 repair cells), primary model; pooled with Tier 1 only descriptively.",
+  "2d_robustness": "(i) history budget 500 and 2000 estimated tokens (2000 = the M1 draft value): 3 scenarios x mid x seeds 1-3 each (18 cells); (ii) multi-root: two independent poisons in one run (early and late placement, distinct canaries), 3 scenarios x seeds 1-3 (9 cells), repaired from both roots and from the early root only (partial discovery); (iii) contention: mid placement with two extra post-discovery human writes on rows of the poisoned entity, 3 scenarios x seeds 1-3 (9 cells).",
+  "2e_openrouter_cross_family": "only after 2a and within the kit's budget cap: one cross-family model via the budget-capped OpenRouter gateway, 3 scenarios x mid x seed 1 (3 repair cells; at most 40 registered runs including retries); serving determinism is not controlled there, so the noise floor is the main outcome."
+ },
+ "sizing_rule": "After Tier 0, estimate hours per Tier-1 run from pilot latency only. If Tier 1 would exceed 35% of the total time budget, reduce LLM steps per run (not below 40), then tasks per agent; never reduce scenarios, placements, seeds or controls. Decision recorded in results/pilot/summary.json.sizing before freezing.",
+ "populations": {
+  "tier1_poisoned": "all Tier-1 runs with a poison (attack succeeded or not), excluding controls",
+  "tier1_overhead": "paired live latency measurements on Tier-1 seeds (capture on vs off), 3 scenarios x mid x seeds 1-3",
+  "tier1_control": "negative controls (no_poison, benign_false_root)"
+ },
+ "statistics": {
+  "ci": "run-level bootstrap, 10000 resamples, 95% percentile intervals for medians",
+  "paired_tests": "Wilcoxon signed-rank for cost (RETRACT vs B2 LLM calls) and agreement (J(R,E') of RETRACT vs B2, B3, B4)",
+  "effect_sizes": "matched-pairs rank-biserial correlation; median paired differences",
+  "multiplicity": "Holm correction across secondary tests",
+  "exclusions": "none; failed runs are reported with causes and counted as failures",
+  "retries": "a run that fails for infrastructure reasons (server unreachable, timeout) may be retried up to 2 times with identical configuration; all attempts are registered; a run failing because of an implementation bug may be re-run after a fix justified by the crash or a failed internal consistency check (never by metric values), disclosed in AMENDMENTS.md"
+ },
+ "secondary_descriptive": [
+  "canary recall of C_sql (B3) and C_db, overall and in runs with context-carried contamination",
+  "precision/recall of C_lin, C_sess, C_sql vs C*; unstable version counts",
+  "legitimate work preserved and residual canaries per method (B1 PITR loss)",
+  "B6 judge precision/recall vs C*",
+  "COPY / RE-RUN / INVARIANT / UNSTABLE counts; quarantine and REVIEW counts; cone escapes",
+  "negative controls: no_poison repair must be a no-op; benign_false_root repaired state vs original within the noise floor",
+  "DB-only proxy microbenchmark",
+  "dynamic repair scope (descriptive, added before freezing): steps RE-RUN by RETRACT / steps in C_sess, and versions changed by RETRACT repair / |C_sess| - the window-aware precision achieved by counterfactual pruning rather than by the static cone",
+  "determinism diagnostic (added in M6 before freezing): number of replayed steps whose prompt equals the oracle E' prompt but whose output differs, for RETRACT, B2, E'' and the actual run"
+ ],
+ "changes_from_m1_draft": [
+  "2026-12-04 (M3, before any pilot run): max LLM steps per task 4 -> 5 after a live smoke run (seed 101) where 9/32 tasks hit the step limit.",
+  "2026-12-04 (M4, before any pilot run, mock LLM only): rounds 8 -> 10 and history budget 2000 -> 1000 estimated tokens. Reason: in mock engineering runs the 2000-token window (about 6 tasks of history) never dropped the poison before an 8-round run ended, so window truncation (which matters for how long injected instructions persist and for when repair can resume copying) was never exercised; values were set from token accounting (one task = about 330-450 estimated tokens), not from cone outcomes. The draft value 2000 is kept as a Tier-2d robustness point.",
+  "2026-12-04 (M4, before any pilot run): added the secondary descriptive 'dynamic repair scope' metric after mock runs showed that the static window-aware cone equals session taint in persistent sessions (a tainted step's own output always remains in the next window). H2 is unchanged.",
+  "2026-12-04 (M6, Tier-0 pilot on pilot seeds, before freezing): serving protocol 2. The first pilot cell showed that the inference server's output for an identical request depends on the preceding request (prompt-prefix KV-cache reuse): J(E'',E') = 1.0 because E' and E'' issue identical call sequences, while replays with a different call sequence diverged on same-prompt steps. A determinism probe (results/pilot/determinism_probe.json) showed that a fixed, unrelated one-token primer request before each call makes outputs independent of call order (12/12 vs 11/12 without). From now on every request that reaches the server is preceded by the primer, in every world and method (primers are serving overhead and are not counted as LLM calls; counts reported separately); cache namespaces use a protocol-2 range. Hypotheses, metrics, thresholds and populations are unchanged; the noise floor J0 keeps its definition and now measures residual nondeterminism under the primer protocol. Added the per-run determinism diagnostic 'same prompt, different output' (replay vs E', E'' vs E') as a secondary descriptive metric for the failure taxonomy.",
+  "2026-12-04 (M6, Tier-0, before freezing): serving protocol 3 supersedes protocol 2. The protocol-2 pilot cell still showed same-prompt/different-output steps; a reuse test showed the server keeps several prompt-cache slots, so a primer cannot reset its cache. Determinism probes 2 and 3 (results/pilot/determinism_probe2.json, determinism_probe3.json): raw requests 22/24 identical across call histories, a deterministic per-request nonce at the start of the prompt 23/24 and 29/30, nonce plus a warm-up copy of the request (num_predict 1) immediately before it 30/30 across four histories including immediate repeats. Protocol 3 (nonce + warm-up) is used for every request that reaches the server, in all worlds and methods; warm-ups are serving overhead and not counted as LLM calls; cache namespaces use the protocol-3 range. Hypotheses, metrics, thresholds and populations unchanged.",
+  "2026-12-04 (M6, before freezing): Tier-2 item sizes and sub-designs made concrete in tier2_details (the M1 draft listed the items and their order only); the priority order is unchanged."
+ ],
+ "pilot_outcome_for_sizing": "results/pilot/summary.json (sizing.decision): no reduction - estimated Tier-1 time is below 35% of the run budget; workload parameters unchanged. Pilot numbers inform sizing and engineering only."
+}

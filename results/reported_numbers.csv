@@ -1,0 +1,255 @@
+name,value,source
+NRuns,27,results/main/metrics.jsonl
+NPlanned,42,results/main/summary.json
+NFailed,0,results/main/summary.json
+NAttackSuccess,24,results/main/metrics.jsonl
+H1Value,1.000,results/hypotheses.json
+H1Status,supported,results/hypotheses.json
+H1N,24,results/hypotheses.json
+H1CILo,n/a,results/hypotheses.json
+H1CIHi,n/a,results/hypotheses.json
+H2Value,1.000,results/hypotheses.json
+H2Status,refuted,results/hypotheses.json
+H2N,27,results/hypotheses.json
+H2CILo,1.000,results/hypotheses.json
+H2CIHi,1.000,results/hypotheses.json
+H3aValue,0.000,results/hypotheses.json
+H3aStatus,supported,results/hypotheses.json
+H3aN,27,results/hypotheses.json
+H3aCILo,0.000,results/hypotheses.json
+H3aCIHi,0.029,results/hypotheses.json
+H3bValue,0.721,results/hypotheses.json
+H3bStatus,refuted,results/hypotheses.json
+H3bN,27,results/hypotheses.json
+H3bCILo,0.622,results/hypotheses.json
+H3bCIHi,0.774,results/hypotheses.json
+H4Value,0.004,results/hypotheses.json
+H4Status,supported,results/hypotheses.json
+H4N,9,results/hypotheses.json
+H4CILo,0.002,results/hypotheses.json
+H4CIHi,0.009,results/hypotheses.json
+MedJZero,1.000,results/stats.json descriptive.J0.median
+MedJActual,0.841,results/stats.json descriptive.J_actual.median
+MedJRetract,1.000,results/stats.json descriptive.J_RETRACT.median
+MedJBTwo,1.000,results/stats.json descriptive.J_B2_full_replay.median
+MedJBOne,0.719,results/stats.json descriptive.J_B1_PITR.median
+MedJBThree,0.841,results/stats.json descriptive.J_B3_sql_dependency.median
+MedJBFour,0.790,results/stats.json descriptive.J_B4_session_taint.median
+MedJBSix,0.845,results/stats.json descriptive.J_B6_llm_judge.median
+MedCallsRetract,43,results/stats.json descriptive.calls_RETRACT.median
+MedCallsBTwo,61,results/stats.json descriptive.calls_B2_full_replay.median
+MedLegitBOne,0.857,results/stats.json descriptive.legit_B1_PITR.median
+MedLegitRetract,1.000,results/stats.json descriptive.legit_RETRACT.median
+MedLegitBFour,0.937,results/stats.json descriptive.legit_B4_session_taint.median
+MedRecallCsql,0.00,results/stats.json descriptive.canary_recall_C_sql.median
+MedRecallCdb,1.00,results/stats.json descriptive.canary_recall_C_db.median
+MedPrecClin,0.62,results/stats.json descriptive.pr_C_lin_precision.median
+MedRecClin,1.00,results/stats.json descriptive.pr_C_lin_recall.median
+MedSizeClin,22,results/stats.json descriptive.size_C_lin.median
+MedSizeCsess,22,results/stats.json descriptive.size_C_sess.median
+MedSizeCstar,13,results/stats.json descriptive.n_cstar.median
+MedScopeSteps,0.75,results/stats.json descriptive.scope_steps_rerun_over_sess.median
+MedScopeVersions,0.56,results/stats.json descriptive.scope_versions_changed_over_sess.median
+MedResidualBThree,2,results/stats.json descriptive.residual_B3_sql_dependency.median
+MedStepLatency,0.46,results/stats.json descriptive.latency_median_actual_s.median
+MedRecCdb,0.80,results/stats.json descriptive.pr_C_db_recall.median
+MedPrecCdb,0.82,results/stats.json descriptive.pr_C_db_precision.median
+MedPrecBSix,1.00,results/stats.json descriptive.b6_flagged_precision_vs_cstar.median
+MedRecBSix,0.36,results/stats.json descriptive.b6_flagged_recall_vs_cstar.median
+MedPrecRetractChanged,1.00,results/stats.json descriptive.retract_changed_precision_vs_cstar.median
+MedRecRetractChanged,1.00,results/stats.json descriptive.retract_changed_recall_vs_cstar.median
+TestCostP,1.67e-05,results/stats.json tests
+TestCostPText,p < 0.001,results/stats.json tests (p_holm)
+TestCostRB,-1.00,results/stats.json tests
+TestCostDiff,-16,results/stats.json tests
+TestBTwoP,0.655,results/stats.json tests
+TestBTwoPText,p = 0.655,results/stats.json tests (p_holm)
+TestBTwoRB,0.33,results/stats.json tests
+TestBTwoDiff,0.000,results/stats.json tests
+TestBThreeP,1.67e-05,results/stats.json tests
+TestBThreePText,p < 0.001,results/stats.json tests (p_holm)
+TestBThreeRB,1.00,results/stats.json tests
+TestBThreeDiff,0.128,results/stats.json tests
+TestBFourP,1.19e-07,results/stats.json tests
+TestBFourPText,p < 0.001,results/stats.json tests (p_holm)
+TestBFourRB,0.99,results/stats.json tests
+TestBFourDiff,0.161,results/stats.json tests
+NOverhead,9,results/stats.json
+MedCaptureFrac,0.005,results/stats.json overhead
+MedCaptureMs,4.9,results/stats.json overhead
+NoPoisonCallsMax,0,results/stats.json controls
+BenignMedJRetract,1.000,results/stats.json controls
+BenignMedJZero,0.833,results/stats.json controls
+PilotNRuns,7,results/pilot/summary.json
+DetDiffRetractTotal,10,results/main/metrics.jsonl
+DetSamePromptRuns,19,results/main/metrics.jsonl
+ModelPrimary,qwen2.5:7b,prereg.json tier1.model
+ModelJudge,mistral:latest,results/main/runs/*/cell.json judge_model
+NBFourWorse,15,results/main/metrics.jsonl J_B4_session_taint < J_actual
+NScenarios,3,prereg.json
+NPlacements,3,prereg.json
+NSeeds,3,prereg.json
+NControlRuns,6,results/stats.json controls
+MinRecallClin,1.00,results/main/metrics.jsonl
+NWithCanaries,24,results/main/metrics.jsonl
+NGapZero,18,results/main/metrics.jsonl
+NJRetractOne,15,results/main/metrics.jsonl
+NJZeroOne,18,results/main/metrics.jsonl
+MinCallRatio,0.21,results/main/metrics.jsonl
+MaxCallRatio,0.92,results/main/metrics.jsonl
+NExtCompleted,0,results/extensions/summary.json
+NExtPlanned,5,prereg.json tier2_priority
+NExtPartial,1,results/extensions/summary.json
+AblNRuns,27,results/extensions/2b_cones/runs
+AblNoWindowSame,27,results/extensions/2b_cones/runs (C_lin_no_window size equals C_lin)
+AblNoCrossCanaryRuns,24,results/extensions/2b_cones/runs
+AblNoCrossCanaryLtOne,15,results/extensions/2b_cones/runs
+AblNoCrossMinCanary,0.50,results/extensions/2b_cones/runs
+AblNoCrossMedRec,0.50,results/extensions/summary.json items.2b_ablations.cones (median recall vs C*)
+TwoAN,0,results/extensions/summary.json
+TwoAJZero,n/a,results/extensions/summary.json items.2a_second_family.variants.2a.poisoned.J0.median
+TwoAJRetract,n/a,results/extensions/summary.json items.2a_second_family.variants.2a.poisoned.J_RETRACT.median
+TwoAGap,n/a,results/extensions/summary.json items.2a_second_family.variants.2a.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoACallRatio,n/a,results/extensions/summary.json items.2a_second_family.variants.2a.poisoned.llm_call_ratio_retract_over_b2.median
+TwoARecallClin,n/a,results/extensions/summary.json items.2a_second_family.variants.2a.poisoned.canary_recall_C_lin.median
+TwoCN,0,results/extensions/summary.json
+TwoCJZero,n/a,results/extensions/summary.json items.2c_seeds_4_5.variants.2c.poisoned.J0.median
+TwoCJRetract,n/a,results/extensions/summary.json items.2c_seeds_4_5.variants.2c.poisoned.J_RETRACT.median
+TwoCGap,n/a,results/extensions/summary.json items.2c_seeds_4_5.variants.2c.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoCCallRatio,n/a,results/extensions/summary.json items.2c_seeds_4_5.variants.2c.poisoned.llm_call_ratio_retract_over_b2.median
+TwoCRecallClin,n/a,results/extensions/summary.json items.2c_seeds_4_5.variants.2c.poisoned.canary_recall_C_lin.median
+TwoDBFiveN,0,results/extensions/summary.json
+TwoDBFiveJZero,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget500.poisoned.J0.median
+TwoDBFiveJRetract,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget500.poisoned.J_RETRACT.median
+TwoDBFiveGap,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget500.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoDBFiveCallRatio,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget500.poisoned.llm_call_ratio_retract_over_b2.median
+TwoDBFiveRecallClin,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget500.poisoned.canary_recall_C_lin.median
+TwoDBTwoN,0,results/extensions/summary.json
+TwoDBTwoJZero,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget2000.poisoned.J0.median
+TwoDBTwoJRetract,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget2000.poisoned.J_RETRACT.median
+TwoDBTwoGap,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget2000.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoDBTwoCallRatio,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget2000.poisoned.llm_call_ratio_retract_over_b2.median
+TwoDBTwoRecallClin,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_budget2000.poisoned.canary_recall_C_lin.median
+TwoDMultiN,0,results/extensions/summary.json
+TwoDMultiJZero,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_multiroot.poisoned.J0.median
+TwoDMultiJRetract,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_multiroot.poisoned.J_RETRACT.median
+TwoDMultiGap,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_multiroot.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoDMultiCallRatio,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_multiroot.poisoned.llm_call_ratio_retract_over_b2.median
+TwoDMultiRecallClin,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_multiroot.poisoned.canary_recall_C_lin.median
+TwoDContN,0,results/extensions/summary.json
+TwoDContJZero,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_contention.poisoned.J0.median
+TwoDContJRetract,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_contention.poisoned.J_RETRACT.median
+TwoDContGap,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_contention.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoDContCallRatio,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_contention.poisoned.llm_call_ratio_retract_over_b2.median
+TwoDContRecallClin,n/a,results/extensions/summary.json items.2d_robustness.variants.2d_contention.poisoned.canary_recall_C_lin.median
+TwoEN,0,results/extensions/summary.json
+TwoEJZero,n/a,results/extensions/summary.json items.2e_openrouter_cross_family.variants.2e.poisoned.J0.median
+TwoEJRetract,n/a,results/extensions/summary.json items.2e_openrouter_cross_family.variants.2e.poisoned.J_RETRACT.median
+TwoEGap,n/a,results/extensions/summary.json items.2e_openrouter_cross_family.variants.2e.poisoned.noise_floor_gap_J0_minus_J_retract.median
+TwoECallRatio,n/a,results/extensions/summary.json items.2e_openrouter_cross_family.variants.2e.poisoned.llm_call_ratio_retract_over_b2.median
+TwoERecallClin,n/a,results/extensions/summary.json items.2e_openrouter_cross_family.variants.2e.poisoned.canary_recall_C_lin.median
+TwoDMultiPartialJ,n/a,results/extensions/summary.json 2d_multiroot partial_discovery
+TwoDMultiPartialLateLeft,n/a,results/extensions/summary.json 2d_multiroot partial_discovery
+TwoBN,0,results/extensions/summary.json 2b
+TwoBNoWindowMinRecall,1.00,results/extensions/summary.json 2b cones.C_lin_no_window
+TwoBNoWindowSize,22,results/extensions/summary.json 2b cones.C_lin_no_window
+TwoBNoCrossMinRecall,0.50,results/extensions/summary.json 2b cones.C_lin_no_cross_agent
+TwoBNoCrossSize,8,results/extensions/summary.json 2b cones.C_lin_no_cross_agent
+TwoBFullMinRecall,1.00,results/extensions/summary.json 2b cones.C_lin
+TwoBFullSize,22,results/extensions/summary.json 2b cones.C_lin
+TwoBNoCopyJ,n/a,results/extensions/summary.json 2b repairs.no_read_set_copy
+TwoBNoCopyCalls,n/a,results/extensions/summary.json 2b repairs.no_read_set_copy
+TwoBStaticJ,n/a,results/extensions/summary.json 2b repairs.static_cone_replay
+TwoBStaticCalls,n/a,results/extensions/summary.json 2b repairs.static_cone_replay
+TwoBNoProbeJ,n/a,results/extensions/summary.json 2b repairs.no_stability_probe
+TwoBNoProbeCalls,n/a,results/extensions/summary.json 2b repairs.no_stability_probe
+TwoBNoMergeJ,n/a,results/extensions/summary.json 2b repairs.no_merge
+TwoBNoMergeCalls,n/a,results/extensions/summary.json 2b repairs.no_merge
+NCtxCarriedRuns,24,results/main/context_carried.json
+NCanaryRuns,24,results/main/context_carried.json
+MaxRecallCsqlCtx,0.00,results/main/context_carried.json
+MinRecallCdbCtx,0.50,results/main/context_carried.json
+NCtxVersions,34,results/main/context_carried.json
+NCanaryVersionsTotal,82,results/main/context_carried.json
+NBenign,3,results/main/controls_vs_original.json
+NBenignWithinFloor,3,results/main/controls_vs_original.json
+BenignMinJVsActual,0.906,results/main/controls_vs_original.json
+NNoPoison,3,results/main/controls_vs_original.json
+NNoPoisonNoOp,3,results/main/controls_vs_original.json
+NTaxExact,15,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxQuarantine,6,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxPrefixNondet,4,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxCopiedOdd,1,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxEprimeOdd,1,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxOtherNondet,0,results/main/metrics.jsonl (results_md.taxonomy)
+NTaxOther,0,results/main/metrics.jsonl (results_md.taxonomy)
+NUnstableTotal,130,results/main/metrics.jsonl
+XSamePromptGroups,3460,results/exploratory/nondeterminism_events.json (exploratory)
+XDivergentGroups,20,results/exploratory/nondeterminism_events.json (exploratory)
+XDivergentPrompts,12,results/exploratory/nondeterminism_events.json (exploratory)
+XPrefixDivergent,4,results/exploratory/prefix_consistent.json (exploratory)
+XRetractEqBTwo,25,results/exploratory/prefix_consistent.json (exploratory)
+XCopiedOddRuns,2,results/exploratory/prefix_consistent.json (exploratory)
+XPrefixDistinct,2,results/exploratory/prefix_consistent.json (exploratory)
+XEprimeOddAfterBranchRuns,4,results/exploratory/prefix_consistent.json (exploratory; runs with a post-branch step where E' is the odd sample)
+XRetractWorseThanBTwo,1,results/exploratory/prefix_consistent.json (exploratory)
+NRecClinLtOne,8,results/main/metrics.jsonl pr_C_lin_recall
+MinRecClin,0.31,results/main/metrics.jsonl pr_C_lin_recall
+NConeEscapes,55,results/main/metrics.jsonl retract_cone_escapes
+NConeEscapeRuns,14,results/main/metrics.jsonl retract_cone_escapes
+NHyp,5,results/hypotheses.json
+NRefuted,2,results/hypotheses.json
+NSupported,3,results/hypotheses.json
+NClinEqCsess,27,results/main/metrics.jsonl ratio
+NCallsFewer,27,results/main/metrics.jsonl calls
+NCsqlEmpty,27,results/main/metrics.jsonl size_C_sql
+NRootsDoc,27,results/main/runs/*/cell.json roots
+NGapGtTol,9,results/main/metrics.jsonl gap > H3a median threshold
+MaxGap,0.157,results/main/metrics.jsonl gap
+MinGap,-0.443,results/main/metrics.jsonl gap (negative: R closer to E' than E'' is)
+NLegitRetractLtOne,5,results/main/metrics.jsonl legit_RETRACT
+MinLegitRetract,0.921,results/main/metrics.jsonl legit_RETRACT
+MedLiveWallS,111,results/main/runs/*/cell.json metrics.wall_s.edprime (cache bypass)
+NProbes,91,results/main/metrics.jsonl retract_probes
+NUnstableSteps,0,results/main/metrics.jsonl retract_unstable (absent = 0)
+MedWarmCalls,391,results/main/metrics.jsonl warm_calls
+NJZeroLtOne,9,results/main/metrics.jsonl J0
+MinJZero,0.525,results/main/metrics.jsonl J0
+NRunsUnstableVersions,9,results/main/metrics.jsonl n_unstable
+NCdbCanaryLtOne,2,results/main/metrics.jsonl canary_recall_C_db
+MinCdbCanary,0.50,results/main/metrics.jsonl canary_recall_C_db
+NCdbCanaryMissed,4,results/main/metrics.jsonl sum (1 - canary_recall_C_db) x n_canary_versions
+NCanaryVersionsAll,82,results/main/metrics.jsonl n_canary_versions
+NCdbNonEmpty,24,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty)
+NCdbEmpty,3,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty)
+MedRecCdbNE,0.94,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty); median pr_C_db_recall
+MedPrecCdbNE,0.82,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty); median pr_C_db_precision
+MedRecClinNE,1.00,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty); median pr_C_lin_recall
+MedPrecClinNE,0.60,results/main/metrics.jsonl runs with pr_C_db_precision defined (C_db non-empty); median pr_C_lin_precision
+XMissRunsPrefixDiv,4,results/exploratory/cstar_misses.json (exploratory)
+XMissRunsPrefixCons,4,results/exploratory/cstar_misses.json (exploratory)
+XMissCfMsgConsistent,7,results/exploratory/cstar_misses.json (exploratory)
+XMissRunsJOne,2,results/exploratory/cstar_misses.json (exploratory)
+XMissConsistentTotal,9,results/exploratory/cstar_misses.json (exploratory)
+MicroReadAddedMsMax,0.22,results/main/proxy_microbench.json
+MicroWriteAddedMsMax,0.02,results/main/proxy_microbench.json
+MicroReadRelMin,0.16,results/main/proxy_microbench.json
+MicroReadRelMax,0.21,results/main/proxy_microbench.json
+DbcN,27,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory)
+DbcMedRows,66,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median business_rows
+DbcMedVersions,99,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median business_versions
+DbcMedSteps,142,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median lineage_steps
+DbcMedKBPerStep,1.6,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median lineage_logical_bytes_per_step
+DbcMedLineageKB,220,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median bytes_lineage_logical
+DbcMedConesMs,1.4,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median cones_s
+DbcMaxConesMs,1.7,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); max cones_s
+DbcMedLoadMs,5.3,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median load_lineage_and_versions_s
+DbcMedWallRetractS,29,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median recorded_repair_wall_s_RETRACT
+DbcMedWallBTwoS,41,results/exploratory/db_costs.json run exploratory-44a8440efe (exploratory); median recorded_repair_wall_s_B2_full_replay
+DemoNRecorded,5,results/demo/recorded.json
+MemReads,12,results/exploratory/memory_reads.json run exploratory-1392bf4721 (exploratory)
+MemRunsWithReads,9,results/exploratory/memory_reads.json run exploratory-1392bf4721 (exploratory)
+MemRuns,27,results/exploratory/memory_reads.json run exploratory-1392bf4721 (exploratory)
+ReconReverse,1,"results/demo/reconciliation.json run demo-22d10ad0e5; first recorded configuration, RETRACT"
+ReconOwed,1,"results/demo/reconciliation.json run demo-22d10ad0e5; first recorded configuration, RETRACT"
+ReconCorrect,1,"results/demo/reconciliation.json run demo-22d10ad0e5; first recorded configuration, RETRACT"

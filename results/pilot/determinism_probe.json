@@ -1,0 +1,26 @@
+{
+ "n": 12,
+ "model": "qwen2.5:7b",
+ "conditions": {
+  "raw": {
+   "requests_identical_across_4_replays": 11,
+   "requests_equal_to_original_in_all_replays": 11,
+   "per_replay_equal_to_original": {
+    "raw/forward/0": 12,
+    "raw/forward/1": 12,
+    "raw/shuffled/0": 11,
+    "raw/shuffled/1": 11
+   }
+  },
+  "primer": {
+   "requests_identical_across_4_replays": 12,
+   "requests_equal_to_original_in_all_replays": 11,
+   "per_replay_equal_to_original": {
+    "primer/forward/0": 11,
+    "primer/forward/1": 11,
+    "primer/shuffled/0": 11,
+    "primer/shuffled/1": 11
+   }
+  }
+ }
+}

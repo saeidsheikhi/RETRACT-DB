@@ -1,0 +1,14 @@
+# Versions of the direct dependencies in the environment that produced the reported results
+# (Python 3.12.3, Ubuntu 24.04, PostgreSQL 16.15). Install with: pip install -r requirements-lock.txt
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+psycopg[binary]==3.3.9
+sqlglot==30.37.0
+scipy==1.18.1
+numpy==2.5.5
+matplotlib==3.11.2
+httpx==0.29.0
+pytest==9.2.0
+pytest-timeout==2.4.0
+hypothesis==6.170.28

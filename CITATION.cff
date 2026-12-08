@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "RETRACT: Retroactive Taint-Cone Repair for Databases Written by LLM Agents"
+abstract: >-
+  RETRACT is a research system for repairing a database after LLM agents have written
+  contaminated data to it, for example following an indirect prompt injection. It records
+  context lineage (which tuple versions and documents were inside each agent step's context
+  window), computes the taint cone of a set of root records, and repairs the database by
+  counterfactual selective re-execution with a three-way merge of later human writes. The
+  repository contains the system, an interactive demonstration with a cached mode, procedural
+  workloads, the preregistered evaluation with its result files, and the scripts that
+  regenerate every reported number.
+authors:
+  - family-names: "Sheikhi"
+    given-names: "Saeid"
+    affiliation: "Future Computing Group, University of Oulu"
+  - family-names: "Lovén"
+    given-names: "Lauri"
+    affiliation: "Future Computing Group, University of Oulu"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/saeidsheikhi/RETRACT-DB"
+keywords:
+  - "LLM agents"
+  - "databases"
+  - "data lineage"
+  - "provenance"
+  - "prompt injection"
+  - "database repair"
+  - "PostgreSQL"

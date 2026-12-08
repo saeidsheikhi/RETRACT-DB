@@ -1,0 +1,9 @@
+{
+ "note": "Causes of non-ok registry runs diagnosed after the fact (the registry itself is append-only and unchanged). Source: state/journal.jsonl decisions; read by project/analysis/results_md.py.",
+ "runs": {
+  "demo-0a1daf363a": "cause: the database schemas of the running recorder were dropped by project/analysis/make_figures.py (UI screenshot driver), which dropped every demo_* schema on exit; fixed in f690fb3 (drivers use their own schema namespace); re-recorded by job demo_record3",
+  "demo-34128092ff": "cause: same as demo-0a1daf363a (schemas dropped by the screenshot driver while recording); fixed in f690fb3; re-recorded by job demo_record3",
+  "demo-974f2ac584": "cause: the cached-mode verification missed the replay cache because the B6 judge prompt then labelled records by version id, which differs between executions; fixed by AMENDMENTS A1 (ordinal labels, commit 1a2049d) and re-recorded as demo-c0c2c2a179",
+  "exploratory-09c4c91f12": "cause: code bug in project/analysis/db_costs.py (called the property SchemaSpec.business_tables as a method -> TypeError in every cell, so no output was written); fixed in the same session and re-run as exploratory-44a8440efe (27/27 ok)"
+ }
+}

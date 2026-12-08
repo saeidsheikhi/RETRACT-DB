@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.hypothesis/
+
+# Local runtime data: PostgreSQL cluster, locks, OpenRouter ledger
+.retract/
+
+# LLM cache: only the compressed recording is versioned; the unpacked database is local
+cache/*
+!cache/llm_cache.sqlite.xz
+!cache/README.md
+
+# Volatile or regenerable outputs
+results/tmp/
+results/rerun/
+results/llm_calls.jsonl
+*.lock
+
+# Personal notes for the first upload (not part of the public repository)
+GITHUB_UPLOAD_INSTRUCTIONS.md

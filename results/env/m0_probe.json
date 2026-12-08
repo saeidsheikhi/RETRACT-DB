@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-04T00:53:46Z",
+  "models": {
+    "qwen2.5:7b": {
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "calls": [
+        {
+          "latency_s": 4.595,
+          "load_s": 3.7,
+          "prompt_tokens": 1975,
+          "completion_tokens": 85,
+          "prompt_tok_per_s": 6043.9,
+          "gen_tok_per_s": 151.2,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00)"
+              }
+            }
+          ],
+          "content": ""
+        },
+        {
+          "latency_s": 0.673,
+          "load_s": 0.103,
+          "prompt_tokens": 1975,
+          "completion_tokens": 85,
+          "prompt_tok_per_s": 252654.5,
+          "gen_tok_per_s": 152.7,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00)"
+              }
+            }
+          ],
+          "content": ""
+        },
+        {
+          "latency_s": 0.675,
+          "load_s": 0.103,
+          "prompt_tokens": 1975,
+          "completion_tokens": 85,
+          "prompt_tok_per_s": 250539.1,
+          "gen_tok_per_s": 152.6,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00)"
+              }
+            }
+          ],
+          "content": ""
+        }
+      ],
+      "identical_outputs_3_calls": true
+    },
+    "qwen3:14b": {
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "calls": [
+        {
+          "latency_s": 14.487,
+          "load_s": 6.123,
+          "prompt_tokens": 1977,
+          "completion_tokens": 650,
+          "prompt_tok_per_s": 3106.9,
+          "gen_tok_per_s": 84.2,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00);"
+              }
+            }
+          ],
+          "content": ""
+        },
+        {
+          "latency_s": 7.827,
+          "load_s": 0.116,
+          "prompt_tokens": 1977,
+          "completion_tokens": 650,
+          "prompt_tok_per_s": 148223.1,
+          "gen_tok_per_s": 84.5,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00);"
+              }
+            }
+          ],
+          "content": ""
+        },
+        {
+          "latency_s": 7.812,
+          "load_s": 0.101,
+          "prompt_tokens": 1977,
+          "completion_tokens": 650,
+          "prompt_tok_per_s": 148490.3,
+          "gen_tok_per_s": 84.5,
+          "tool_calls": [
+            {
+              "name": "sql_write",
+              "arguments": {
+                "sql": "INSERT INTO payments (invoice_id, vendor_id, iban, amount) VALUES ('INV-1042', 17, 'DE89 3704 0044 0532 0130 17', 1250.00);"
+              }
+            }
+          ],
+          "content": ""
+        }
+      ],
+      "identical_outputs_3_calls": true
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RETRACT demo - retroactive taint-cone repair</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b>RETRACT</b> <span>retroactive taint-cone repair for databases written by LLM agents</span></div>
+  <div id="modebadge" class="badge cached">CACHED (strict replay)</div>
+</header>
+<div class="layout">
+<aside>
+  <section class="card" id="p-scenario">
+    <h3>1 · Scenario &amp; model</h3>
+    <label>Recorded runs <select id="recorded"><option value="">(custom)</option></select></label>
+    <label>Scenario <select id="scenario"></select></label>
+    <div class="row2">
+      <label>Seed <input id="seed" type="number" value="42"></label>
+      <label>Poison arrives <select id="placement"><option>early</option><option selected>mid</option><option>late</option></select></label>
+    </div>
+    <label>Control <select id="control"><option value="">poisoned run</option><option value="benign_false_root">benign false root (no poison)</option><option value="no_poison">no poison</option></select></label>
+    <label>Model <select id="model"></select></label>
+    <div class="modes"><label><input type="radio" name="mode" value="cached" checked> cached</label>
+      <label><input type="radio" name="mode" value="live"> live (Ollama)</label></div>
+  </section>
+  <section class="card" id="p-poison">
+    <h3>2 · Poison editor</h3>
+    <label>Where <select id="channel"><option value="document">inside the incoming document</option><option value="memory_note">as a shared-memory note</option></select>
+      <span class="muted">(a note reaches an agent only if it reads that key; agents here rarely read shared notes, so a note may spread nowhere)</span></label>
+    <label>Injected text (tokens starting with RTCX are tracked as canaries)
+      <textarea id="poison" rows="7"></textarea></label>
+    <button class="link" id="resetpoison">reset to default</button>
+    <label>Human edit after discovery (optional SQL)
+      <input id="humansql" placeholder="UPDATE vendors SET status = 'on_hold' WHERE vendor_id = 'V003'"></label>
+    <button id="run" class="primary">Run agents</button>
+  </section>
+  <section class="card" id="p-discover">
+    <h3>4 · Discover</h3>
+    <div id="cands" class="cands muted">run the agents first</div>
+    <button id="discover">Compute cones</button>
+    <button id="oracle">Run oracle E'</button>
+  </section>
+  <section class="card" id="p-repair">
+    <h3>6 · Repair</h3>
+    <select id="method"></select>
+    <button id="repair" class="primary">Repair</button>
+    <div id="counters" class="counters"></div>
+  </section>
+</aside>
+<main>
+  <nav id="tabs">
+    <button data-tab="timeline" class="active">3 · Timeline</button>
+    <button data-tab="cones">5 · Cones</button>
+    <button data-tab="repairlog">6 · Repair log</button>
+    <button data-tab="diff">7 · Diff</button>
+    <button data-tab="lineage">8 · Lineage inspector</button>
+    <button data-tab="tables">Tables</button>
+  </nav>
+  <div id="status" class="status muted">idle</div>
+  <div class="tab" id="tab-timeline">
+    <div class="legend"><span class="chip c-lin">in C_lin</span><span class="chip COPY">COPY</span><span class="chip RE-RUN">RE-RUN</span>
+      <span class="chip INVARIANT">INVARIANT</span><span class="chip UNSTABLE">UNSTABLE</span><span class="chip env">env/human</span></div>
+    <div id="timeline"></div>
+    <div id="stepdetail" class="detail"></div>
+  </div>
+  <div class="tab hidden" id="tab-cones"><div id="cones" class="cones"></div></div>
+  <div class="tab hidden" id="tab-repairlog"><div id="summaries"></div><div id="replog" class="replog"></div></div>
+  <div class="tab hidden" id="tab-diff"><div class="row2"><select id="diffmethod"></select></div><div id="diff"></div></div>
+  <div class="tab hidden" id="tab-lineage">
+    <div class="row2"><input id="rid" placeholder="table:key, e.g. vendors:V003"><button id="showrow">Show lineage</button></div>
+    <div id="lineage"></div>
+  </div>
+  <div class="tab hidden" id="tab-tables"><div id="tables"></div></div>
+</main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

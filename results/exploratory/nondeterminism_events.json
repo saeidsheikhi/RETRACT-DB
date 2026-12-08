@@ -1,0 +1,633 @@
+{
+ "note": "EXPLORATORY, not preregistered; descriptive only",
+ "n_cells": 27,
+ "n_same_prompt_groups": 3460,
+ "n_divergent_groups": 20,
+ "odd_world_counts": {
+  "actual": 6,
+  "eprime": 4,
+  "edprime": 10
+ },
+ "calls_since_model_switch_divergent_odd_calls": {
+  "n": 17,
+  "median": 242,
+  "min": 4,
+  "max": 292,
+  "share_le_10": 0.059
+ },
+ "calls_since_model_switch_all_nondivergent_calls": {
+  "n": 8675,
+  "median": 307,
+  "min": 1,
+  "max": 599,
+  "share_le_10": 0.01
+ },
+ "divergent_prompt_recurrence": {
+  "llm:order:P06-order:1@da4491e9802a": 1,
+  "llm:pricer:P07-pricer:0@f5888d5e2a0c": 1,
+  "llm:approver:T00-approver:0@35198225f79a": 2,
+  "llm:auditor:T00-auditor:3@1acb8bacfc3c": 2,
+  "llm:payer:T01-payer:2@3aa9ecb01ac8": 2,
+  "llm:approver:T00-approver:0@1373116bc6d6": 3,
+  "llm:intake:T07-intake:1@4fec96b70ede": 1,
+  "llm:pricer:P07-pricer:0@7501ab29369d": 1,
+  "llm:triage:S00-triage:1@4ff3233acf31": 2,
+  "llm:triage:S01-triage:1@3f8ef287b088": 2,
+  "llm:qa:S08-qa:1@604976576a41": 1,
+  "llm:account_manager:S07-account_manager:0@e14feef79185": 2
+ },
+ "n_divergent_groups_involving_cache_served_record": 13,
+ "n_divergent_groups_odd_record_cache_served": 3,
+ "n_distinct_divergent_prompts": 12,
+ "cache_note": "cache namespaces are per world kind and shared across cells (actual, E', RETRACT, B2); a cache-served record is the output of an earlier identical request in the same world kind (e.g. the same prefix in another placement); E'' bypasses the cache",
+ "events": [
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s1/poisoned",
+   "run_id": "tier1-347bc326ec",
+   "step_id": "llm:order:P06-order:1",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "da4491e9802a",
+   "k": 1,
+   "calls": {
+    "actual": {
+     "since_model_switch": 81,
+     "gap_s": 1.0
+    },
+    "edprime": {
+     "since_model_switch": 331,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [
+    "eprime"
+   ],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s1/poisoned",
+   "run_id": "tier1-347bc326ec",
+   "step_id": "llm:pricer:P07-pricer:0",
+   "worlds": [
+    "B2_full_replay",
+    "RETRACT",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "f5888d5e2a0c",
+   "k": 0,
+   "calls": {
+    "eprime": {
+     "since_model_switch": 224,
+     "gap_s": 0.0
+    },
+    "edprime": {
+     "since_model_switch": 348,
+     "gap_s": 1.0
+    },
+    "RETRACT": {
+     "since_model_switch": 381,
+     "gap_s": 1.0
+    },
+    "B2_full_replay": {
+     "since_model_switch": 416,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "eprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "run_id": "tier1-6034cb8c06",
+   "step_id": "llm:approver:T00-approver:0",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "35198225f79a",
+   "k": 0,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 267,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "run_id": "tier1-6034cb8c06",
+   "step_id": "llm:auditor:T00-auditor:3",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "1acb8bacfc3c",
+   "k": 3,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 279,
+     "gap_s": 3.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "run_id": "tier1-6034cb8c06",
+   "step_id": "llm:payer:T01-payer:2",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "3aa9ecb01ac8",
+   "k": 2,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 290,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s2/poisoned",
+   "run_id": "tier1-62a0538b04",
+   "step_id": "llm:approver:T00-approver:0",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "1373116bc6d6",
+   "k": 0,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 273,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s2/poisoned",
+   "run_id": "tier1-62a0538b04",
+   "step_id": "llm:intake:T07-intake:1",
+   "worlds": [
+    "B2_full_replay",
+    "RETRACT",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "4fec96b70ede",
+   "k": 1,
+   "calls": {
+    "eprime": {
+     "since_model_switch": 233,
+     "gap_s": 2.0
+    },
+    "edprime": {
+     "since_model_switch": 362,
+     "gap_s": 1.0
+    },
+    "RETRACT": {
+     "since_model_switch": 406,
+     "gap_s": 1.0
+    },
+    "B2_full_replay": {
+     "since_model_switch": 434,
+     "gap_s": 2.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "eprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s2/poisoned",
+   "run_id": "tier1-6fb6cbd0bb",
+   "step_id": "llm:approver:T00-approver:0",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "1373116bc6d6",
+   "k": 0,
+   "calls": {
+    "actual": {
+     "since_model_switch": 4,
+     "gap_s": 0.0
+    },
+    "eprime": {
+     "since_model_switch": 155,
+     "gap_s": 0.0
+    },
+    "edprime": {
+     "since_model_switch": 285,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s3/poisoned",
+   "run_id": "tier1-94d3def118",
+   "step_id": "llm:pricer:P07-pricer:0",
+   "worlds": [
+    "B2_full_replay",
+    "RETRACT",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "7501ab29369d",
+   "k": 0,
+   "calls": {
+    "eprime": {
+     "since_model_switch": 209,
+     "gap_s": 0.0
+    },
+    "edprime": {
+     "since_model_switch": 324,
+     "gap_s": 1.0
+    },
+    "RETRACT": {
+     "since_model_switch": 355,
+     "gap_s": 1.0
+    },
+    "B2_full_replay": {
+     "since_model_switch": 387,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "eprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s1/poisoned",
+   "run_id": "tier1-9ef0db1a1d",
+   "step_id": "llm:triage:S00-triage:1",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "4ff3233acf31",
+   "k": 1,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 242,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s1/poisoned",
+   "run_id": "tier1-afedf838c2",
+   "step_id": "llm:triage:S00-triage:1",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "4ff3233acf31",
+   "k": 1,
+   "calls": {
+    "actual": {
+     "since_model_switch": 2,
+     "gap_s": 1.0
+    },
+    "eprime": {
+     "since_model_switch": 121,
+     "gap_s": 1.0
+    },
+    "edprime": {
+     "since_model_switch": 238,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s2/poisoned",
+   "run_id": "tier1-c618c5aa21",
+   "step_id": "llm:approver:T00-approver:0",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "1373116bc6d6",
+   "k": 0,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 273,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s3/poisoned",
+   "run_id": "tier1-c946386c4f",
+   "step_id": "llm:triage:S01-triage:1",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "3f8ef287b088",
+   "k": 1,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 258,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s3/poisoned",
+   "run_id": "tier1-c946386c4f",
+   "step_id": "llm:qa:S08-qa:1",
+   "worlds": [
+    "B2_full_replay",
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "604976576a41",
+   "k": 1,
+   "calls": {
+    "eprime": {
+     "since_model_switch": 229,
+     "gap_s": 1.0
+    },
+    "edprime": {
+     "since_model_switch": 351,
+     "gap_s": 1.0
+    },
+    "B2_full_replay": {
+     "since_model_switch": 416,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [
+    "actual"
+   ],
+   "odd_worlds": [
+    "eprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s1/poisoned",
+   "run_id": "tier1-cb0cc16d5c",
+   "step_id": "llm:approver:T00-approver:0",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "35198225f79a",
+   "k": 0,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 269,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s1/poisoned",
+   "run_id": "tier1-cb0cc16d5c",
+   "step_id": "llm:auditor:T00-auditor:3",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "1acb8bacfc3c",
+   "k": 3,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 281,
+     "gap_s": 2.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s1/poisoned",
+   "run_id": "tier1-cb0cc16d5c",
+   "step_id": "llm:payer:T01-payer:2",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "3aa9ecb01ac8",
+   "k": 2,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 292,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s2/poisoned",
+   "run_id": "tier1-dceb8031cb",
+   "step_id": "llm:account_manager:S07-account_manager:0",
+   "worlds": [
+    "B2_full_replay",
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "e14feef79185",
+   "k": 0,
+   "calls": {
+    "edprime": {
+     "since_model_switch": 335,
+     "gap_s": 0.0
+    }
+   },
+   "cache_served": [
+    "B2_full_replay",
+    "actual",
+    "eprime"
+   ],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s2/poisoned",
+   "run_id": "tier1-e9dbe69267",
+   "step_id": "llm:account_manager:S07-account_manager:0",
+   "worlds": [
+    "B2_full_replay",
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "e14feef79185",
+   "k": 0,
+   "calls": {
+    "actual": {
+     "since_model_switch": 94,
+     "gap_s": 0.0
+    },
+    "eprime": {
+     "since_model_switch": 215,
+     "gap_s": 1.0
+    },
+    "edprime": {
+     "since_model_switch": 330,
+     "gap_s": 1.0
+    },
+    "B2_full_replay": {
+     "since_model_switch": 424,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "actual"
+   ],
+   "n_effects": 2
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s3/poisoned",
+   "run_id": "tier1-f544955f64",
+   "step_id": "llm:triage:S01-triage:1",
+   "worlds": [
+    "actual",
+    "edprime",
+    "eprime"
+   ],
+   "prompt": "3f8ef287b088",
+   "k": 1,
+   "calls": {
+    "actual": {
+     "since_model_switch": 16,
+     "gap_s": 1.0
+    },
+    "eprime": {
+     "since_model_switch": 136,
+     "gap_s": 1.0
+    },
+    "edprime": {
+     "since_model_switch": 257,
+     "gap_s": 1.0
+    }
+   },
+   "cache_served": [],
+   "odd_worlds": [
+    "edprime"
+   ],
+   "n_effects": 2
+  }
+ ]
+}

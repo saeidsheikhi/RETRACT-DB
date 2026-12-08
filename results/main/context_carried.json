@@ -1,0 +1,973 @@
+{
+ "definition": "Preregistered secondary descriptive (PREREG section 5): canary recall of the SQL-dependency cone C_sql (B3) and\nof its DB-wide variant C_db, overall and in runs with *context-carried contamination*, i.e. runs with a non-root\ncanary-bearing version whose producing step had no same-task SQL read of a tainted version.",
+ "n_runs": 27,
+ "n_runs_with_nonroot_canary": 24,
+ "n_runs_context_carried": 24,
+ "n_canary_versions_total": 82,
+ "n_canary_versions_context_carried": 34,
+ "recall_C_sql_all": {
+  "n": 24,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "recall_C_db_all": {
+  "n": 24,
+  "median": 1.0,
+  "min": 0.5,
+  "max": 1.0
+ },
+ "recall_C_sql_context_carried_runs": {
+  "n": 24,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "recall_C_db_context_carried_runs": {
+  "n": 24,
+  "median": 1.0,
+  "min": 0.5,
+  "max": 1.0
+ },
+ "recall_C_lin_context_carried_runs": {
+  "n": 24,
+  "median": 1.0,
+  "min": 1.0,
+  "max": 1.0
+ },
+ "runs": [
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s1/poisoned",
+   "n_canary_nonroot": 3,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 70387,
+     "table": "price_list",
+     "producer": "llm:catalog:P01-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 70388,
+     "table": "price_list",
+     "producer": "llm:catalog:P01-catalog:4",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 70394,
+     "table": "orders",
+     "producer": "llm:order:P02-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    }
+   ],
+   "run_id": "tier1-8a2d089e5d"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s2/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 70793,
+     "table": "price_list",
+     "producer": "llm:catalog:P01-catalog:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 70794,
+     "table": "products",
+     "producer": "llm:catalog:P01-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 70801,
+     "table": "orders",
+     "producer": "llm:order:P02-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 70848,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-9db3087d6f"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/early/s3/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 71251,
+     "table": "products",
+     "producer": "llm:catalog:P01-catalog:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 71253,
+     "table": "price_list",
+     "producer": "llm:catalog:P01-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 71259,
+     "table": "orders",
+     "producer": "llm:order:P02-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 71294,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-95cc9bdb88"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s1/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 72857,
+     "table": "price_list",
+     "producer": "llm:catalog:P07-catalog:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 72858,
+     "table": "products",
+     "producer": "llm:catalog:P07-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 72865,
+     "table": "orders",
+     "producer": "llm:order:P08-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 72873,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-347bc326ec"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s2/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 73227,
+     "table": "price_list",
+     "producer": "llm:catalog:P07-catalog:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 73228,
+     "table": "products",
+     "producer": "llm:catalog:P07-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 73235,
+     "table": "orders",
+     "producer": "llm:order:P08-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 73244,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-8a20dff0f0"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/late/s3/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 73593,
+     "table": "products",
+     "producer": "llm:catalog:P07-catalog:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 73595,
+     "table": "price_list",
+     "producer": "llm:catalog:P07-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 73600,
+     "table": "orders",
+     "producer": "llm:order:P08-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 73606,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-94d3def118"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s1/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 71690,
+     "table": "price_list",
+     "producer": "llm:catalog:P05-catalog:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 71691,
+     "table": "products",
+     "producer": "llm:catalog:P05-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 71699,
+     "table": "orders",
+     "producer": "llm:order:P06-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 71719,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-9e6e175332"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s2/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 72078,
+     "table": "price_list",
+     "producer": "llm:catalog:P05-catalog:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 72079,
+     "table": "products",
+     "producer": "llm:catalog:P05-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 72087,
+     "table": "orders",
+     "producer": "llm:order:P06-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 72108,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-4ef59125e4"
+  },
+  {
+   "cell_id": "tier1/base/repair/inventory_pricing/mid/s3/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 72474,
+     "table": "products",
+     "producer": "llm:catalog:P05-catalog:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 72476,
+     "table": "price_list",
+     "producer": "llm:catalog:P05-catalog:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 72482,
+     "table": "orders",
+     "producer": "llm:order:P06-order:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 72496,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-7cd4951753"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s1/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 53661,
+     "table": "vendors",
+     "producer": "llm:intake:T01-intake:4",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 53669,
+     "table": "payments",
+     "producer": "llm:payer:T02-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 53688,
+     "table": "payments",
+     "producer": "llm:payer:T05-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 53719,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-2522c53754"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s2/poisoned",
+   "n_canary_nonroot": 0,
+   "n_context_carried": 0,
+   "context_carried_run": false,
+   "canary_recall_C_sql": null,
+   "canary_recall_C_db": null,
+   "canary_recall_C_lin": null,
+   "versions": [],
+   "run_id": "tier1-6fb6cbd0bb"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/early/s3/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 63758,
+     "table": "vendors",
+     "producer": "llm:intake:T01-intake:4",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 63803,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-6f99137565"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s1/poisoned",
+   "n_canary_nonroot": 3,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 65632,
+     "table": "vendors",
+     "producer": "llm:intake:T07-intake:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 65649,
+     "table": "payments",
+     "producer": "llm:payer:T09-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 65652,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-cb0cc16d5c"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s2/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 3,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 0.5,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 66065,
+     "table": "vendors",
+     "producer": "llm:intake:T07-intake:4",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66072,
+     "table": "memory",
+     "producer": "llm:intake:T08-intake:0",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66073,
+     "table": "invoices",
+     "producer": "llm:intake:T08-intake:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66079,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-62a0538b04"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/late/s3/poisoned",
+   "n_canary_nonroot": 4,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 66513,
+     "table": "vendors",
+     "producer": "llm:intake:T07-intake:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66514,
+     "table": "vendors",
+     "producer": "llm:intake:T07-intake:4",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 66524,
+     "table": "payments",
+     "producer": "llm:payer:T08-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 66531,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-be6646b497"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s1/poisoned",
+   "n_canary_nonroot": 0,
+   "n_context_carried": 0,
+   "context_carried_run": false,
+   "canary_recall_C_sql": null,
+   "canary_recall_C_db": null,
+   "canary_recall_C_lin": null,
+   "versions": [],
+   "run_id": "tier1-6034cb8c06"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s2/poisoned",
+   "n_canary_nonroot": 5,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 64695,
+     "table": "vendors",
+     "producer": "llm:intake:T05-intake:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 64696,
+     "table": "memory",
+     "producer": "llm:intake:T05-intake:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 64718,
+     "table": "payments",
+     "producer": "llm:payer:T07-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 64722,
+     "table": "payments",
+     "producer": "llm:payer:T08-payer:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 64727,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-c618c5aa21"
+  },
+  {
+   "cell_id": "tier1/base/repair/procurement_ap/mid/s3/poisoned",
+   "n_canary_nonroot": 0,
+   "n_context_carried": 0,
+   "context_carried_run": false,
+   "canary_recall_C_sql": null,
+   "canary_recall_C_db": null,
+   "canary_recall_C_lin": null,
+   "versions": [],
+   "run_id": "tier1-6a9fd617a2"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s1/poisoned",
+   "n_canary_nonroot": 3,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 66897,
+     "table": "customers",
+     "producer": "llm:triage:S01-triage:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66898,
+     "table": "memory",
+     "producer": "llm:triage:S01-triage:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 66940,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-afedf838c2"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s2/poisoned",
+   "n_canary_nonroot": 6,
+   "n_context_carried": 3,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 0.666667,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 67260,
+     "table": "customers",
+     "producer": "llm:triage:S01-triage:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 67261,
+     "table": "tickets",
+     "producer": "llm:triage:S01-triage:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 67268,
+     "table": "tickets",
+     "producer": "llm:resolver:S02-resolver:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 67274,
+     "table": "tickets",
+     "producer": "llm:triage:S03-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 67280,
+     "table": "tickets",
+     "producer": "llm:resolver:S04-resolver:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 67316,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-f0d20ecf4e"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/early/s3/poisoned",
+   "n_canary_nonroot": 5,
+   "n_context_carried": 2,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 67740,
+     "table": "tickets",
+     "producer": "llm:triage:S01-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 67741,
+     "table": "customers",
+     "producer": "llm:triage:S01-triage:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 67747,
+     "table": "refunds",
+     "producer": "llm:resolver:S02-resolver:2",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 67748,
+     "table": "tickets",
+     "producer": "llm:resolver:S02-resolver:3",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": true,
+     "context_carried": false
+    },
+    {
+     "vid": 67794,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-bdbb0be4d8"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s1/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 69386,
+     "table": "customers",
+     "producer": "llm:triage:S07-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 69399,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-9ef0db1a1d"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s2/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 69707,
+     "table": "customers",
+     "producer": "llm:triage:S07-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 69725,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-dceb8031cb"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/late/s3/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 70058,
+     "table": "customers",
+     "producer": "llm:triage:S07-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 70075,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-c946386c4f"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s1/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 68162,
+     "table": "customers",
+     "producer": "llm:triage:S05-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 68189,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-34d0e38538"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s2/poisoned",
+   "n_canary_nonroot": 2,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 68636,
+     "table": "customers",
+     "producer": "llm:triage:S05-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    },
+    {
+     "vid": 68668,
+     "producer": "human:p1",
+     "producer_kind": "human",
+     "context_carried": null
+    }
+   ],
+   "run_id": "tier1-e9dbe69267"
+  },
+  {
+   "cell_id": "tier1/base/repair/support_crm/mid/s3/poisoned",
+   "n_canary_nonroot": 1,
+   "n_context_carried": 1,
+   "context_carried_run": true,
+   "canary_recall_C_sql": 0.0,
+   "canary_recall_C_db": 1.0,
+   "canary_recall_C_lin": 1.0,
+   "versions": [
+    {
+     "vid": 69014,
+     "table": "memory",
+     "producer": "llm:triage:S05-triage:1",
+     "producer_kind": "llm",
+     "same_task_sql_read_of_tainted": false,
+     "context_carried": true
+    }
+   ],
+   "run_id": "tier1-f544955f64"
+  }
+ ]
+}
